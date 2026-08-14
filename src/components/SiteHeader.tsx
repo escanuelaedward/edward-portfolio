@@ -1,12 +1,30 @@
+import { useEffect, useState } from 'react';
 import { portfolio } from '../data/portfolio';
 
-export function SiteHeader() {
+export function SiteHeader({ initialized }: { initialized: boolean }) {
+  const [hidden, setHidden] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    let previousY = window.scrollY;
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      setHidden(currentY > previousY && currentY > 100 && !menuOpen);
+      previousY = currentY;
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [menuOpen]);
+
   return (
-    <header className="site-header">
-      <a className="brand" href="#home" aria-label="Edward Escanuela, return home">Edward Escanuela</a>
-      <nav aria-label="Primary navigation">
+    <header className={`site-header ${initialized ? 'is-ready' : ''} ${hidden ? 'is-hidden' : ''}`}>
+      <a className="brand" href="#home" aria-label="Edward Escanuela, return home" onClick={() => setMenuOpen(false)}>Edward Escanuela</a>
+      <button className="nav-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen((open) => !open)}>
+        <span aria-hidden="true">{menuOpen ? 'Close' : 'Menu'}</span><span className="sr-only">Toggle navigation</span>
+      </button>
+      <nav id="primary-navigation" aria-label="Primary navigation" data-open={menuOpen}>
         <ul>
-          {portfolio.nodes.map((node) => <li key={node.id}><a href={`#${node.id}`}>{node.navigationLabel}</a></li>)}
+          {portfolio.nodes.map((node) => <li key={node.id}><a href={`#${node.id}`} onClick={() => setMenuOpen(false)}>{node.navigationLabel}</a></li>)}
         </ul>
       </nav>
     </header>

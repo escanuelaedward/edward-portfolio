@@ -19,6 +19,13 @@
 
 The future application controller will hold the active node, transition state, preserved globe orientation, and cross-node target. Each node application will own a distinct interaction model while consuming shared records from `data/`.
 
+## Phase 2 interaction layer
+
+- The boot sequence is a client-side state machine capped at 2.5 seconds. Completion is stored in `sessionStorage`, so it plays once per browser session and home navigation never replays it.
+- The WHOAMI command router is a pure predefined-command mapping. It cannot execute shell or arbitrary code; unavailable destinations reveal the existing semantic placeholder records.
+- Navigation visibility responds to scroll direction while preserving ordinary anchor links and a mobile disclosure control.
+- Pointer perspective and tethered movement are progressive visual enhancements. Keyboard, touch, and reduced-motion operation do not depend on them.
+
 ## Accessibility and fallback
 
 All core facts and navigation use semantic HTML outside the future canvas. Keyboard navigation, focus visibility, reduced motion, touch layouts, and WebGL fallback are architectural requirements rather than final polish tasks.

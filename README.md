@@ -1,6 +1,6 @@
 # Edward Escanuela — Cybersecurity Portfolio
 
-Phase 1 establishes the typed, responsive, accessible foundation for an interactive network-system portfolio.
+Phase 2 adds the boot-to-home experience, interactive WHOAMI command terminal, session-aware initialization, and responsive accessible navigation. The Three.js network globe remains deferred to Phase 3.
 
 ## Local development
 
@@ -18,4 +18,4 @@ npm run typecheck
 npm run build
 ```
 
-See `docs/ARCHITECTURE.md` for technical decisions and `docs/CONTENT-NEEDED.md` for source material still required. Phases 2–12 are intentionally not implemented.
+See `docs/ARCHITECTURE.md` for technical decisions and `docs/CONTENT-NEEDED.md` for source material still required. Phases 3–12 are intentionally not implemented.
