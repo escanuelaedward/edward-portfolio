@@ -36,6 +36,15 @@ The future application controller will hold the active node, transition state, p
 - The renderer is lazy-loaded, capped at 1.6 device pixel ratio, and changes to demand rendering when off-screen, hidden, or reduced-motion is active. No bloom or post-processing passes are used.
 - All packet routes and latency labels are explicitly simulated; the site performs no visitor network inspection or IP collection.
 
+## Phase 4 application lifecycle
+
+- `PortfolioSystemProvider` is the sole owner of node access state: `network → targeting → breaching → entering → application → disconnecting → returning`. It also owns deterministic timers, transition locking, announcements, focus origin/restoration, and history coordination.
+- Every activation surface calls the same `requestNodeAccess(nodeId, source)` API. The WebGL and two-dimensional fallback paths share the identical application architecture.
+- Application deep links use dependency-free hashes (`#app/case-files`, `#app/projects`, and equivalents). Browser Back disconnects, Forward restores the shell, and direct/refresh entry opens the initialized shell without replaying boot or breach.
+- `ApplicationShell` is structural and data-driven. Phase 4 renders only one accurate pending-content placeholder per node; future phases can supply node-specific modules inside this boundary.
+- Normal entry takes 1.28 seconds and return takes 820 milliseconds. Reduced-motion entry/return take 180/170 milliseconds and suppress the camera fly-through.
+- The selected globe node is rotated toward the camera, unrelated activity is dimmed, four restrained network arcs converge, and the existing scene scales past the viewport. No post-processing or additional particle systems are used.
+
 ## Accessibility and fallback
 
 All core facts and navigation use semantic HTML outside the future canvas. Keyboard navigation, focus visibility, reduced motion, touch layouts, and WebGL fallback are architectural requirements rather than final polish tasks.

@@ -1,6 +1,6 @@
 # Edward Escanuela — Cybersecurity Portfolio
 
-Phase 3 adds a progressive-enhancement Three.js network globe with segmented data bands, simulated packet routes, portfolio nodes, accessible fallback navigation, and reduced-motion behavior.
+Phase 4 adds the universal node-access lifecycle, globe breach transition, history-aware application shell, focus restoration, and six empty application endpoints.
 
 ## Local development
 
@@ -18,4 +18,4 @@ npm run typecheck
 npm run build
 ```
 
-See `docs/ARCHITECTURE.md` for technical decisions and `docs/CONTENT-NEEDED.md` for source material still required. Phases 4–12 are intentionally not implemented.
+See `docs/ARCHITECTURE.md` for technical decisions and `docs/CONTENT-NEEDED.md` for source material still required. Phases 5–12 are intentionally not implemented.

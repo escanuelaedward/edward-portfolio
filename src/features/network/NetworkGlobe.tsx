@@ -3,6 +3,7 @@ import { Component, useEffect, useRef, useState, type ErrorInfo, type FocusEvent
 import type { NodeId } from '../../lib/portfolio-types';
 import { portfolio } from '../../data/portfolio';
 import { NetworkScene, type RotationController } from './NetworkScene';
+import { usePortfolioSystem } from '../system/PortfolioSystem';
 
 interface NetworkGlobeProps {
   reducedMotion: boolean;
@@ -44,14 +45,15 @@ function NodeIndex({ onSelect, compact = false }: { onSelect: (id: NodeId) => vo
 }
 
 function NetworkFallback({ onSelect }: { onSelect: (id: NodeId) => void }) {
-  return <div className="network-fallback" role="img" aria-label="Two-dimensional network globe fallback">
-    <div className="fallback-sphere" aria-hidden="true">{Array.from({ length: 17 }, (_, index) => <i key={index} />)}</div>
+  return <div className="network-fallback" role="group" aria-label="Two-dimensional network globe fallback and portfolio nodes">
+    <div className="fallback-sphere" role="img" aria-label="Stylized two-dimensional network globe">{Array.from({ length: 17 }, (_, index) => <i key={index} />)}</div>
     <p>WEBGL // UNAVAILABLE<br /><span>Semantic network interface active</span></p>
     <NodeIndex onSelect={onSelect} compact />
   </div>;
 }
 
 export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
+  const { stage, activeNodeId, requestNodeAccess } = usePortfolioSystem();
   const region = useRef<HTMLDivElement>(null);
   const nodeElements = useRef<Partial<Record<NodeId, HTMLButtonElement>>>({});
   const rotation = useRef<RotationController>({ deltaX: 0, deltaY: 0, velocityX: 0, velocityY: 0, dragging: false });
@@ -59,7 +61,6 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
   const [supported] = useState(hasWebGL);
   const [active, setActive] = useState(true);
   const [hovered, setHovered] = useState<NodeId | null>(null);
-  const [selected, setSelected] = useState<NodeId | null>(null);
   const [interacted, setInteracted] = useState(false);
   const [ambient, setAmbient] = useState('NETWORK STATUS  ·  STABLE');
   const [failed, setFailed] = useState(!supported);
@@ -79,13 +80,13 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
 
   const selectNode = (id: NodeId) => {
     const node = portfolio.nodes.find((item) => item.id === id);
-    setSelected(id);
     setInteracted(true);
-    setAmbient(`PROBING ${node?.systemLabel ?? id.toUpperCase()}  ·  APPLICATION LAYER PENDING`);
-    window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' }), 720);
+    setAmbient(`TARGET ${node?.systemLabel ?? id.toUpperCase()}  ·  SESSION REQUESTED`);
+    requestNodeAccess(id, 'globe');
   };
 
   const pointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (stage !== 'network') return;
     if ((event.target as HTMLElement).closest('button')) return;
     setInteracted(true);
     pointer.current = { id: event.pointerId, x: event.clientX, y: event.clientY, time: performance.now() };
@@ -122,7 +123,7 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
       <h2 id="network-title">Interactive portfolio network globe</h2>
       <p id="network-instructions">Drag or swipe to rotate the network globe. Select a portfolio node to probe its pending application endpoint. Keyboard users can use the portfolio node controls following the visualization.</p>
     </div>
-    <div className={`globe-region ${hovered ? 'is-locked' : ''} ${selected ? 'has-selection' : ''}`} ref={region} onPointerDownCapture={() => setInteracted(true)} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerUp}>
+    <div className={`globe-region stage-${stage} ${hovered ? 'is-locked' : ''} ${activeNodeId ? 'has-selection' : ''}`} ref={region} onPointerDownCapture={() => setInteracted(true)} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerUp}>
       {!interacted && <p className="globe-hint" aria-hidden="true"><span>DRAG // ROTATE</span><span>SELECT // BREACH</span></p>}
       <div className="globe-diagnostics" aria-hidden="true"><span>NET // ONLINE</span><span>NODES // 06</span><span>SIM_TRAFFIC // {reducedMotion ? 'PAUSED' : 'ACTIVE'}</span></div>
       {supported && !failed ? <WebGLBoundary fallback={fallback} onError={() => setFailed(true)}>
@@ -135,19 +136,19 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
           fallback={fallback}
           onCreated={({ gl }) => { gl.setClearColor(0x000000, 0); onReady(); }}
         >
-          <NetworkScene reducedMotion={reducedMotion} active={active} rotation={rotation} nodeElements={nodeElements} onRoute={setAmbient} />
+          <NetworkScene reducedMotion={reducedMotion} active={active} rotation={rotation} nodeElements={nodeElements} onRoute={setAmbient} stage={stage} activeNodeId={activeNodeId} />
         </Canvas>
         <div className="globe-node-layer">
           {portfolio.nodes.map((node) => <button
             key={node.id}
             ref={(element) => { if (element) nodeElements.current[node.id] = element; }}
             type="button"
-            className={selected === node.id ? 'globe-node is-selected' : 'globe-node'}
+            className={`${activeNodeId === node.id ? 'globe-node is-selected' : 'globe-node'} ${activeNodeId && activeNodeId !== node.id ? 'is-dimmed' : ''}`}
             onPointerEnter={() => setHovered(node.id)}
             onPointerLeave={() => setHovered(null)}
             onFocus={() => setHovered(node.id)}
             onBlur={() => setHovered(null)}
-            onClick={() => selectNode(node.id)}
+            onClick={() => selectNode(node.id)} disabled={stage !== 'network'}
           ><span className="globe-node-core" aria-hidden="true" /><span className="globe-node-label">{node.systemLabel}</span></button>)}
         </div>
       </WebGLBoundary> : fallback}

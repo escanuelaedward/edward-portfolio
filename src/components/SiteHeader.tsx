@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { portfolio } from '../data/portfolio';
+import { usePortfolioSystem } from '../features/system/PortfolioSystem';
 
 export function SiteHeader({ initialized }: { initialized: boolean }) {
+  const { requestNodeAccess } = usePortfolioSystem();
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -24,7 +26,7 @@ export function SiteHeader({ initialized }: { initialized: boolean }) {
       </button>
       <nav id="primary-navigation" aria-label="Primary navigation" data-open={menuOpen}>
         <ul>
-          {portfolio.nodes.map((node) => <li key={node.id}><a href={`#${node.id}`} onClick={() => setMenuOpen(false)}>{node.navigationLabel}</a></li>)}
+          {portfolio.nodes.map((node) => <li key={node.id}><a href={`#app/${node.id}`} onClick={(event) => { event.preventDefault(); setMenuOpen(false); requestNodeAccess(node.id, 'navbar'); }}>{node.navigationLabel}</a></li>)}
         </ul>
       </nav>
     </header>

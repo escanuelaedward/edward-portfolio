@@ -1,26 +1,43 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { SiteHeader } from './components/SiteHeader';
 import { BootSequence } from './features/boot/BootSequence';
 import { HomeFoundation } from './features/home/HomeFoundation';
 import { useReducedMotion } from './hooks/useReducedMotion';
+import { ApplicationShell } from './features/system/ApplicationShell';
+import { BreachOverlay } from './features/system/BreachOverlay';
+import { parseNodeHash, PortfolioSystemProvider, usePortfolioSystem } from './features/system/PortfolioSystem';
 
 const sessionKey = 'edward-portfolio:initialized';
 
 export function App() {
   const reducedMotion = useReducedMotion();
-  const [initialized, setInitialized] = useState(() => sessionStorage.getItem(sessionKey) === 'true');
+  return <PortfolioSystemProvider reducedMotion={reducedMotion}><PortfolioExperience reducedMotion={reducedMotion} /></PortfolioSystemProvider>;
+}
+
+function PortfolioExperience({ reducedMotion }: { reducedMotion: boolean }) {
+  const { stage, announcement } = usePortfolioSystem();
+  const [initialized, setInitialized] = useState(() => sessionStorage.getItem(sessionKey) === 'true' || Boolean(parseNodeHash()));
   const finishBoot = useCallback(() => {
     sessionStorage.setItem(sessionKey, 'true');
     setInitialized(true);
   }, []);
+  const networkLocked = stage !== 'network';
+
+  useEffect(() => {
+    document.body.dataset.systemStage = stage;
+    return () => { delete document.body.dataset.systemStage; };
+  }, [stage]);
 
   return <>
     {!initialized && <BootSequence onComplete={finishBoot} reducedMotion={reducedMotion} />}
-    <div className={initialized ? 'site-shell is-initialized' : 'site-shell'} aria-hidden={!initialized}>
+    <div className={`site-shell system-${stage} ${initialized ? 'is-initialized' : ''}`} aria-hidden={!initialized || networkLocked} inert={networkLocked || undefined}>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <SiteHeader initialized={initialized} />
       <HomeFoundation reducedMotion={reducedMotion} />
       <footer><span>EDWARDES­CANUELA.COM</span><span>INTERFACE // INITIALIZED</span></footer>
     </div>
+    <BreachOverlay />
+    <ApplicationShell />
+    <p className="sr-only" aria-live="assertive" aria-atomic="true">{announcement}</p>
   </>;
 }

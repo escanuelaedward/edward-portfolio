@@ -1,11 +1,13 @@
 import { lazy, Suspense, useCallback, useState } from 'react';
 import { portfolio } from '../../data/portfolio';
 import { WhoamiTerminal } from './WhoamiTerminal';
+import { usePortfolioSystem } from '../system/PortfolioSystem';
 
 const NetworkGlobe = lazy(() => import('../network/NetworkGlobe').then((module) => ({ default: module.NetworkGlobe })));
 
 export function HomeFoundation({ reducedMotion }: { reducedMotion: boolean }) {
   const { nodes } = portfolio;
+  const { requestNodeAccess } = usePortfolioSystem();
   const [networkReady, setNetworkReady] = useState(false);
   const markNetworkReady = useCallback(() => setNetworkReady(true), []);
   return (
@@ -25,6 +27,7 @@ export function HomeFoundation({ reducedMotion }: { reducedMotion: boolean }) {
               <span className="record-number">0{index + 1}</span>
               <span className="node-label">{node.systemLabel}</span>
               <h3>{node.heading}</h3><p>{node.purpose}</p>
+              <button className="record-access" type="button" onClick={() => requestNodeAccess(node.id, 'records')}>Access node</button>
               <span className="pending">Source data pending</span>
             </article>
           ))}

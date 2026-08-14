@@ -2,11 +2,13 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type P
 import { portfolio } from '../../data/portfolio';
 import { routeTerminalCommand } from '../../lib/terminal-router';
 import { SystemPanel } from '../../components/SystemPanel';
+import { usePortfolioSystem } from '../system/PortfolioSystem';
 
 interface HistoryEntry { id: number; command: string; lines: readonly string[]; emphasis?: boolean }
 interface WhoamiTerminalProps { reducedMotion: boolean; networkReady: boolean }
 
 export function WhoamiTerminal({ reducedMotion, networkReady }: WhoamiTerminalProps) {
+  const { requestNodeAccess } = usePortfolioSystem();
   const [command, setCommand] = useState('');
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -75,7 +77,7 @@ export function WhoamiTerminal({ reducedMotion, networkReady }: WhoamiTerminalPr
     setCommand('');
     if (result === 'clear') { setHistory([]); return; }
     setHistory((current) => [...current.slice(-3), { id: Date.now(), command: normalized, lines: result.lines, emphasis: result.emphasis }]);
-    if (result.target) window.setTimeout(() => document.getElementById(result.target!)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' }), result.emphasis ? 650 : 100);
+    if (result.target) window.setTimeout(() => requestNodeAccess(result.target!, 'terminal'), result.emphasis ? 650 : 100);
   };
 
   return (

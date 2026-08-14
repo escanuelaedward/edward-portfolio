@@ -1,12 +1,15 @@
 import { portfolio } from '../data/portfolio';
+import type { NodeId } from './portfolio-types';
 
 export interface TerminalResult {
   lines: readonly string[];
-  target?: string;
+  target?: NodeId;
   emphasis?: boolean;
 }
 
-const routes: Record<string, { target: string; label: string }> = {
+const routes: Record<string, { target: NodeId; label: string }> = {
+  identity: { target: 'identity', label: 'Identity records' },
+  about: { target: 'identity', label: 'Identity records' },
   education: { target: 'education', label: 'Education records' },
   experience: { target: 'experience', label: 'Experience records' },
   projects: { target: 'projects', label: 'Project records' },
@@ -27,7 +30,7 @@ export function routeTerminalCommand(input: string): TerminalResult | 'clear' {
   const command = aliases[normalized] ?? normalized;
 
   if (command === 'clear') return 'clear';
-  if (command === 'help') return { lines: ['Available: help, whoami, education, experience, projects, skills, casefiles, contact, resume, clear'] };
+  if (command === 'help') return { lines: ['Available: help, whoami, identity, about, education, experience, projects, skills, casefiles, contact, resume, clear'] };
   if (command === 'whoami') return { lines: [portfolio.profile.name.toUpperCase(), portfolio.profile.role, portfolio.profile.institution] };
   if (command === 'sudo hire') return { lines: ['usage: sudo hire edward'] };
   if (command === 'sudo hire edward') {

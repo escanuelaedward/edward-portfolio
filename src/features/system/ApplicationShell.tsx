@@ -1,0 +1,30 @@
+import { useEffect } from 'react';
+import { usePortfolioSystem } from './PortfolioSystem';
+
+export function ApplicationShell() {
+  const { stage, activeNode, applicationFocusRef, requestDisconnect } = usePortfolioSystem();
+  const visible = activeNode && ['entering', 'application', 'disconnecting'].includes(stage);
+
+  useEffect(() => {
+    if (stage !== 'application') return;
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') requestDisconnect(); };
+    window.addEventListener('keydown', escape);
+    return () => window.removeEventListener('keydown', escape);
+  }, [requestDisconnect, stage]);
+
+  if (!visible || !activeNode) return null;
+  return <section className={`application-shell is-${stage}`} aria-labelledby="application-title" aria-hidden={stage !== 'application'}>
+    <header className="application-session-header">
+      <span>{activeNode.systemLabel}</span>
+      <span>SESSION // {stage === 'disconnecting' ? 'CLOSING' : 'ACTIVE'}</span>
+      <button type="button" onClick={requestDisconnect} disabled={stage !== 'application'}>← DISCONNECT</button>
+    </header>
+    <main className="application-placeholder" id="application-content" tabIndex={-1} ref={applicationFocusRef}>
+      <span className="eyebrow">{activeNode.systemLabel} // APPLICATION LAYER</span>
+      <div className="application-state"><span>SESSION // ACTIVE</span><span>ACCESS // GRANTED</span></div>
+      <h1 id="application-title">{activeNode.heading}</h1>
+      <p>Content module pending.</p>
+      <span className="application-phase">APPLICATION DATA // FUTURE PHASE</span>
+    </main>
+  </section>;
+}
