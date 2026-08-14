@@ -1,0 +1,30 @@
+import type { PortfolioData } from '../lib/portfolio-types';
+
+/** Only facts explicitly supplied in the product specification belong here. */
+export const portfolio: PortfolioData = {
+  profile: {
+    name: 'Edward Escanuela',
+    role: 'Cybersecurity Student',
+    institution: 'University of North Georgia',
+    degree: 'B.S. Cybersecurity',
+    expectedGraduation: 'May 2027',
+    about: null,
+    links: {
+      email: { label: 'Email', href: null, status: 'awaiting-source' },
+      github: { label: 'GitHub', href: null, status: 'awaiting-source' },
+      linkedin: { label: 'LinkedIn', href: null, status: 'awaiting-source' },
+      resume: { label: 'Resume', href: null, status: 'awaiting-source' },
+    },
+  },
+  nodes: [
+    { id: 'identity', systemLabel: 'IDENTITY.NODE', navigationLabel: 'Identity', heading: 'Identity', purpose: 'Profile, interests, and contact channels.', status: 'awaiting-source' },
+    { id: 'experience', systemLabel: 'EXPERIENCE.NODE', navigationLabel: 'Experience', heading: 'Experience', purpose: 'A chronological record of verified employment.', status: 'awaiting-source' },
+    { id: 'case-files', systemLabel: 'CASE_FILES.NODE', navigationLabel: 'Case Files', heading: 'Case Files', purpose: 'Original coursework and lab evidence.', status: 'awaiting-source' },
+    { id: 'projects', systemLabel: 'PROJECTS.NODE', navigationLabel: 'Projects', heading: 'Projects', purpose: 'Verified projects with repository references.', status: 'awaiting-source' },
+    { id: 'education', systemLabel: 'EDUCATION.NODE', navigationLabel: 'Education', heading: 'Education', purpose: 'Academic records and course relationships.', status: 'awaiting-source' },
+    { id: 'capabilities', systemLabel: 'CAPABILITIES.NODE', navigationLabel: 'Capabilities', heading: 'Capabilities', purpose: 'Evidence-backed technical capabilities.', status: 'awaiting-source' },
+  ],
+  achievements: [
+    { id: 'fall-2025-deans-list', title: "Dean's List", institution: 'University of North Georgia', term: 'Fall 2025', status: 'verified' },
+  ],
+};
