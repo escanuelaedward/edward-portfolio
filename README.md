@@ -1,6 +1,6 @@
 # Edward Escanuela — Cybersecurity Portfolio
 
-Phase 2 adds the boot-to-home experience, interactive WHOAMI command terminal, session-aware initialization, and responsive accessible navigation. The Three.js network globe remains deferred to Phase 3.
+Phase 3 adds a progressive-enhancement Three.js network globe with segmented data bands, simulated packet routes, portfolio nodes, accessible fallback navigation, and reduced-motion behavior.
 
 ## Local development
 
@@ -18,4 +18,4 @@ npm run typecheck
 npm run build
 ```
 
-See `docs/ARCHITECTURE.md` for technical decisions and `docs/CONTENT-NEEDED.md` for source material still required. Phases 3–12 are intentionally not implemented.
+See `docs/ARCHITECTURE.md` for technical decisions and `docs/CONTENT-NEEDED.md` for source material still required. Phases 4–12 are intentionally not implemented.

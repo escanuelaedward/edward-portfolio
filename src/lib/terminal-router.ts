@@ -17,11 +17,19 @@ const routes: Record<string, { target: string; label: string }> = {
 };
 
 export function routeTerminalCommand(input: string): TerminalResult | 'clear' {
-  const command = input.trim().toLowerCase().replace(/\s+/g, ' ');
+  const normalized = input.trim().toLowerCase().replace(/\s+/g, ' ');
+  const aliases: Record<string, string> = {
+    'case files': 'casefiles',
+    'case-files': 'casefiles',
+    'case_files': 'casefiles',
+    capabilities: 'skills',
+  };
+  const command = aliases[normalized] ?? normalized;
 
   if (command === 'clear') return 'clear';
   if (command === 'help') return { lines: ['Available: help, whoami, education, experience, projects, skills, casefiles, contact, resume, clear'] };
   if (command === 'whoami') return { lines: [portfolio.profile.name.toUpperCase(), portfolio.profile.role, portfolio.profile.institution] };
+  if (command === 'sudo hire') return { lines: ['usage: sudo hire edward'] };
   if (command === 'sudo hire edward') {
     return {
       lines: ['[sudo] requesting elevated privileges...', '', 'checking qualifications...', 'checking availability...', 'checking contact channels...', '', 'ACCESS GRANTED', '', 'excellent choice.', 'Contact channels are awaiting source data. Opening the recruitment state…'],

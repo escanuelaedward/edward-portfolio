@@ -26,6 +26,16 @@ The future application controller will hold the active node, transition state, p
 - Navigation visibility responds to scroll direction while preserving ordinary anchor links and a mobile disclosure control.
 - Pointer perspective and tethered movement are progressive visual enhancements. Keyboard, touch, and reduced-motion operation do not depend on them.
 
+## Phase 3 network visualization
+
+- `features/network/` owns deterministic geometry generation, the React Three Fiber scene, and the DOM interaction/accessibility layer.
+- Horizontal data bands use one custom-colored `BufferGeometry` rather than one mesh per fragment. Facing-aware shader opacity establishes front/side/rear depth without post-processing.
+- Six HTML buttons are projected over their matching 3D node positions. A separate stable semantic node index remains available for keyboard, touch, SEO, and fallback use.
+- Globe selection currently invokes a single pending-endpoint callback and semantic-section navigation. Phase 4 can replace that boundary with breach transitions without changing scene geometry.
+- WebGL capability detection and a React error boundary both resolve to a stylized two-dimensional network fallback; canvas is never the only navigation path.
+- The renderer is lazy-loaded, capped at 1.6 device pixel ratio, and changes to demand rendering when off-screen, hidden, or reduced-motion is active. No bloom or post-processing passes are used.
+- All packet routes and latency labels are explicitly simulated; the site performs no visitor network inspection or IP collection.
+
 ## Accessibility and fallback
 
 All core facts and navigation use semantic HTML outside the future canvas. Keyboard navigation, focus visibility, reduced motion, touch layouts, and WebGL fallback are architectural requirements rather than final polish tasks.

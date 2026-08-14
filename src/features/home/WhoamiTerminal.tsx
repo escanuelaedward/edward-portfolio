@@ -1,16 +1,27 @@
-import { useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent } from 'react';
 import { portfolio } from '../../data/portfolio';
 import { routeTerminalCommand } from '../../lib/terminal-router';
 import { SystemPanel } from '../../components/SystemPanel';
 
 interface HistoryEntry { id: number; command: string; lines: readonly string[]; emphasis?: boolean }
-interface WhoamiTerminalProps { reducedMotion: boolean }
+interface WhoamiTerminalProps { reducedMotion: boolean; networkReady: boolean }
 
-export function WhoamiTerminal({ reducedMotion }: WhoamiTerminalProps) {
+export function WhoamiTerminal({ reducedMotion, networkReady }: WhoamiTerminalProps) {
   const [command, setCommand] = useState('');
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const panelRef = useRef<HTMLDivElement>(null);
   const drag = useRef({ pointerId: -1, x: 0, y: 0 });
+  const announcedNetwork = useRef(false);
+
+  useEffect(() => {
+    if (!networkReady || announcedNetwork.current) return;
+    announcedNetwork.current = true;
+    setHistory((current) => [...current, {
+      id: Date.now(),
+      command: 'initializing network map...',
+      lines: ['nodes ............. 06', 'connection ........ secure', 'interface ......... ready'],
+    }]);
+  }, [networkReady]);
 
   const setTransform = (x: number, y: number, rotateX = 0, rotateY = 0) => {
     panelRef.current?.style.setProperty('--terminal-x', `${x}px`);
@@ -75,7 +86,7 @@ export function WhoamiTerminal({ reducedMotion }: WhoamiTerminalProps) {
         </button>
         <div className="terminal-identity">
           <p className="prompt" aria-hidden="true">&gt; whoami</p>
-          <h1 id="page-title">{portfolio.profile.name}</h1>
+          <h1 id="page-title"><span>Edward</span><span>Escanuela</span></h1>
           <p className="role">{portfolio.profile.role}</p>
           <dl>
             <div><dt>Institution</dt><dd>{portfolio.profile.institution}</dd></div>

@@ -20,7 +20,7 @@ export function BootSequence({ onComplete, reducedMotion }: BootSequenceProps) {
       return;
     }
 
-    const schedule = [250, 520, 790, 1120, 1540, 1760, 2500];
+    const schedule = [220, 470, 720, 1010, 1380, 1610, 2030, 2350];
     const timers = schedule.map((delay, index) => window.setTimeout(() => {
       if (index === schedule.length - 1) onComplete();
       else setStage(index + 1);
@@ -47,6 +47,7 @@ export function BootSequence({ onComplete, reducedMotion }: BootSequenceProps) {
             <strong>EDWARD ESCANUELA</strong>
             <span>Cybersecurity Student</span>
             <span>University of North Georgia</span>
+            {stage >= 7 && <span className="boot-network-init">&gt; initializing network map...</span>}
           </div>
         )}
       </div>

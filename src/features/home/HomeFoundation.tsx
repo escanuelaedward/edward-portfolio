@@ -1,24 +1,23 @@
+import { lazy, Suspense, useCallback, useState } from 'react';
 import { portfolio } from '../../data/portfolio';
 import { WhoamiTerminal } from './WhoamiTerminal';
 
+const NetworkGlobe = lazy(() => import('../network/NetworkGlobe').then((module) => ({ default: module.NetworkGlobe })));
+
 export function HomeFoundation({ reducedMotion }: { reducedMotion: boolean }) {
   const { nodes } = portfolio;
+  const [networkReady, setNetworkReady] = useState(false);
+  const markNetworkReady = useCallback(() => setNetworkReady(true), []);
   return (
     <main id="main-content">
       <section className="hero" id="home" aria-labelledby="page-title">
-        <WhoamiTerminal reducedMotion={reducedMotion} />
-
-        <section className="network-placeholder" aria-labelledby="network-title">
-          <div className="network-ring" aria-hidden="true"><div className="network-core" /></div>
-          <div className="network-copy">
-            <span className="eyebrow">NETWORK INTERFACE // PHASE 03 PENDING</span>
-            <h2 id="network-title">Network layer standing by.</h2>
-            <p>The interactive network map initializes in Phase 3. Conventional navigation and semantic content remain available at every stage.</p>
-          </div>
-        </section>
+        <WhoamiTerminal reducedMotion={reducedMotion} networkReady={networkReady} />
+        <Suspense fallback={<section className="network-loading" aria-label="Network visualization loading"><span>NET // INITIALIZING</span><div aria-hidden="true" /></section>}>
+          <NetworkGlobe reducedMotion={reducedMotion} onReady={markNetworkReady} />
+        </Suspense>
       </section>
 
-      <section className="records" aria-labelledby="records-title">
+      <section className="records" aria-labelledby="records-title" aria-label="Accessible portfolio records">
         <header><span className="eyebrow">PORTFOLIO INDEX // 06 NODES</span><h2 id="records-title">System records</h2></header>
         <div className="record-grid">
           {nodes.map((node, index) => (
