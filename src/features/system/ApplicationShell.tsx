@@ -31,8 +31,8 @@ export function ApplicationShell() {
         <span className="eyebrow">{activeNode.systemLabel} // APPLICATION LAYER</span>
         <div className="application-state"><span>SESSION // ACTIVE</span><span>ACCESS // GRANTED</span></div>
         <h1 id="application-title">{activeNode.heading}</h1>
-        <p>Content module pending.</p>
-        <span className="application-phase">APPLICATION DATA // FUTURE PHASE</span>
+        <p>Application module unavailable.</p>
+        <span className="application-phase">RETURN TO NETWORK // DISCONNECT</span>
       </>}
     </main>
   </section>;

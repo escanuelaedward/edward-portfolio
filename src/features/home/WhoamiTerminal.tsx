@@ -14,12 +14,13 @@ export function WhoamiTerminal({ reducedMotion, networkReady }: WhoamiTerminalPr
   const panelRef = useRef<HTMLDivElement>(null);
   const drag = useRef({ pointerId: -1, x: 0, y: 0 });
   const announcedNetwork = useRef(false);
+  const entryId = useRef(Date.now());
 
   useEffect(() => {
     if (!networkReady || announcedNetwork.current) return;
     announcedNetwork.current = true;
     setHistory((current) => [...current, {
-      id: Date.now(),
+      id: ++entryId.current,
       command: 'initializing network map...',
       lines: ['nodes ............. 06', 'connection ........ secure', 'interface ......... ready'],
     }]);
@@ -76,7 +77,7 @@ export function WhoamiTerminal({ reducedMotion, networkReady }: WhoamiTerminalPr
     const result = routeTerminalCommand(normalized);
     setCommand('');
     if (result === 'clear') { setHistory([]); return; }
-    setHistory((current) => [...current.slice(-3), { id: Date.now(), command: normalized, lines: result.lines, emphasis: result.emphasis }]);
+    setHistory((current) => [...current.slice(-3), { id: ++entryId.current, command: normalized, lines: result.lines, emphasis: result.emphasis }]);
     if (result.target) window.setTimeout(() => requestNodeAccess(result.target!, 'terminal', result.detail), result.emphasis ? 650 : 100);
   };
 

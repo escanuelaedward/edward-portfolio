@@ -18,6 +18,8 @@ interface NetworkSceneProps {
   active: boolean;
   rotation: MutableRefObject<RotationController>;
   nodeElements: MutableRefObject<Partial<Record<NodeId, HTMLButtonElement>>>;
+  targetElement: MutableRefObject<HTMLDivElement | null>;
+  hoveredNodeId: NodeId | null;
   onRoute: (label: string) => void;
   stage: SystemStage;
   activeNodeId: NodeId | null;
@@ -91,7 +93,7 @@ function routeVector([latitude, longitude]: readonly number[]) {
   return new THREE.Vector3(Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon));
 }
 
-export function NetworkScene({ reducedMotion, active, rotation, nodeElements, onRoute, stage, activeNodeId }: NetworkSceneProps) {
+export function NetworkScene({ reducedMotion, active, rotation, nodeElements, targetElement, hoveredNodeId, onRoute, stage, activeNodeId }: NetworkSceneProps) {
   const group = useRef<THREE.Group>(null);
   const packet = useRef<THREE.Mesh>(null);
   const routeGroups = useRef<THREE.Group[]>([]);
@@ -175,6 +177,12 @@ export function NetworkScene({ reducedMotion, active, rotation, nodeElements, on
       element.style.setProperty('--node-label-depth', `${labelVisibility}`);
       element.style.pointerEvents = facing > -.02 ? 'auto' : 'none';
       element.tabIndex = -1;
+      if (node.id === hoveredNodeId && targetElement.current) {
+        targetElement.current.style.setProperty('--target-x', `${(projected.x * .5 + .5) * size.width}px`);
+        targetElement.current.style.setProperty('--target-y', `${(-projected.y * .5 + .5) * size.height}px`);
+        targetElement.current.style.setProperty('--target-depth', `${facing > -.02 ? Math.max(.08, edge) : 0}`);
+        targetElement.current.style.setProperty('--target-label-depth', `${labelVisibility}`);
+      }
     });
 
     if (!reducedMotion && stage === 'network') {

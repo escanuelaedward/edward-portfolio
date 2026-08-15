@@ -9,7 +9,7 @@ No values below should be inferred or fabricated.
 - Achievement: Fall 2025 Dean's List is transcript-verified. An authoritative criteria source would be needed before adding eligibility thresholds or explanatory criteria.
 - Case files: the six featured Word reports and their embedded screenshots are imported and audited. Still needed only if desired: authoritative course title/number metadata and the LAB06 Figures 9–11 referenced by the report but absent from its DOCX package.
 - Projects: the five Phase 6 records are audited. Still needed if desired: restoration/publication approval for the unavailable Hawks Brew repository and any additional approved project media.
-- Capabilities: capability list supported by the supplied reports/projects, exact lab outputs for reconstructions, and source code excerpts approved for display.
-- Brand/deployment: favicon or monogram, social preview image, final domain/DNS host, and analytics/privacy preference.
+- Capabilities: the evidence-backed matrix is complete. Exact lab outputs or approved source excerpts would be needed only for future expansion.
+- Brand/deployment: the SVG favicon is complete. Still needed before deployment: final host/domain configuration and an optional approved social-preview image. Analytics remain intentionally excluded.
 
 External live-feed API keys are optional and are not required for the site to function.

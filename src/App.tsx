@@ -5,7 +5,8 @@ import { HomeFoundation } from './features/home/HomeFoundation';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { ApplicationShell } from './features/system/ApplicationShell';
 import { BreachOverlay } from './features/system/BreachOverlay';
-import { parseNodeHash, PortfolioSystemProvider, usePortfolioSystem } from './features/system/PortfolioSystem';
+import { PortfolioSystemProvider, usePortfolioSystem } from './features/system/PortfolioSystem';
+import { parseNodeHash } from './lib/system-routes';
 
 const sessionKey = 'edward-portfolio:initialized';
 

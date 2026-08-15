@@ -3,8 +3,8 @@
 ## Stack
 
 - React 19.2.8 with TypeScript 7.0.2 and Vite 8.1.5.
-- Plain modern CSS for the foundation and interface effects. Animation libraries will be added only where Phase 2 interaction complexity justifies them.
-- React Three Fiber / Three.js is deferred to Phase 3 and will be loaded as progressive enhancement over a semantic HTML fallback.
+- Plain modern CSS for the foundation and interface effects; no animation framework is used.
+- React Three Fiber / Three.js provides a lazy progressive enhancement over a semantic HTML fallback.
 - Static hosting target (Cloudflare Pages, Netlify, or Vercel); no server runtime is required for core content.
 
 ## Boundaries
@@ -17,7 +17,7 @@
 - `styles/`: design tokens, global foundation, and later feature styles.
 - `assets/`: supplied images/documents only; evidence is never generated.
 
-The future application controller will hold the active node, transition state, preserved globe orientation, and cross-node target. Each node application will own a distinct interaction model while consuming shared records from `data/`.
+`PortfolioSystemProvider` owns application lifecycle, history, focus restoration, and cross-application handoffs. Each node application owns a distinct interaction model while consuming shared records from `data/`.
 
 ## Phase 2 interaction layer
 
@@ -80,3 +80,20 @@ All core facts and navigation use semantic HTML outside the future canvas. Keybo
 - Course detail hashes (`#app/education/course/cybr2050-f25`) preserve Back/Forward and application-handoff origin. Closing a detail restores focus to its course control where practical.
 - A 760ms local identity/linking state settles the network on first session entry. Session storage suppresses replay; reduced motion begins ready.
 - Fall 2025 Dean’s List is an accessible CSS trophy/dialog with focus trapping, Escape closure, restoration, and a one-time short DOM/CSS confetti burst. Gold remains isolated to recognition UI.
+
+## Phase 9 evidence matrix
+
+- `data/capabilities.ts` and `lib/capability-types.ts` define twelve evidence-backed capability records across seven areas. Provenance types describe source strength, never proficiency.
+- Capability details route through `#app/capabilities/{slug}` and use the shared handoff API for Case Files, Projects, Education, and transferable Experience evidence.
+
+## Phase 10 public identity
+
+- `data/public-identity.ts` is the single public contact/identity source. Identity derives portfolio counts from centralized records and routes recruitment entry through `#app/identity/recruitment`.
+- `sudo hire edward`, `contact`, and `resume` remain predefined terminal commands. They cannot execute arbitrary shell input; the resume state remains pending because no privacy-reviewed public artifact exists.
+
+## Phase 11 release architecture
+
+- Projected node coordinates are the single source for both DOM node controls and the SVG target lock. The ordinary pointer indicator remains separate, so DPR and container offsets cannot desynchronize target acquisition.
+- Hash parsing lives in `lib/system-routes.ts`, keeping non-component utilities out of the React provider module and preserving Fast Refresh boundaries.
+- Vite ignores private `content/sources/**` files during development watching. Production assets come only from `public/` and compiled runtime data; private provenance filenames were removed from bundled Case File records.
+- WebGL rendering changes to demand mode while an application is active or disconnecting. The globe retains state for return transitions without continuously rendering behind application content.

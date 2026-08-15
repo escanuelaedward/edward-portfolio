@@ -1,6 +1,15 @@
 # Edward Escanuela — Cybersecurity Portfolio
 
-Phase 8 adds a private-source-audited Academic Network covering 13 transcript terms and 40 course line items, a connected technical-course view, chronological academic record, and verified Fall 2025 Dean’s List artifact. Two application endpoints remain Phase 4 placeholders.
+An interactive, source-audited portfolio built with React, TypeScript, Vite, React Three Fiber, and Three.js. A network globe connects six lazy application modules:
+
+- Identity and recruitment/contact
+- Employment Experience
+- Case Files and original coursework evidence
+- Projects and public repository uplinks
+- Education and transcript-derived academic records
+- Capabilities and evidence-backed claim boundaries
+
+The globe is progressive enhancement. Semantic navigation and a two-dimensional fallback preserve the complete application architecture when WebGL is unavailable. Application state uses dependency-free hash routes, so static hosting can serve direct links without server rewrites.
 
 ## Local development
 
@@ -11,11 +20,16 @@ npm install
 npm run dev
 ```
 
-Validation:
+Private provenance files under `content/sources/` are excluded from Vite’s development watcher and are never copied into the production build.
+
+## Validation and production preview
 
 ```sh
 npm run typecheck
 npm run build
+npm run preview
 ```
 
-See `docs/ARCHITECTURE.md` for technical decisions; source-specific provenance documents cover Case Files, Projects, Experience, and Education. Phases 9–12 are intentionally not implemented.
+See `docs/ARCHITECTURE.md` for system design, `docs/RELEASE-AUDIT.md` for release findings, and the application-specific `docs/*-SOURCES.md` files for claim provenance.
+
+Deployment, domain configuration, analytics, and a public resume remain intentionally out of scope pending approval.

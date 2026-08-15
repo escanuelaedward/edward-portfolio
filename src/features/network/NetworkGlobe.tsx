@@ -56,6 +56,7 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
   const { stage, activeNodeId, requestNodeAccess } = usePortfolioSystem();
   const region = useRef<HTMLDivElement>(null);
   const nodeElements = useRef<Partial<Record<NodeId, HTMLButtonElement>>>({});
+  const targetElement = useRef<HTMLDivElement>(null);
   const rotation = useRef<RotationController>({ deltaX: 0, deltaY: 0, velocityX: 0, velocityY: 0, dragging: false });
   const pointer = useRef({ id: -1, x: 0, y: 0, time: 0 });
   const [supported] = useState(hasWebGL);
@@ -123,20 +124,21 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
       <h2 id="network-title">Interactive portfolio network globe</h2>
       <p id="network-instructions">Drag or swipe to rotate the network globe. Select a portfolio node to probe its pending application endpoint. Keyboard users can use the portfolio node controls following the visualization.</p>
     </div>
-    <div className={`globe-region stage-${stage} ${hovered ? 'is-locked' : ''} ${activeNodeId ? 'has-selection' : ''}`} ref={region} onPointerDownCapture={() => setInteracted(true)} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerUp}>
+    <div className={`globe-region stage-${stage} ${hovered ? 'is-locked' : ''} ${activeNodeId ? 'has-selection' : ''}`} ref={region} onPointerDownCapture={(event) => { if (!(event.target as HTMLElement).closest('button')) setInteracted(true); }} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerUp}>
       {!interacted && <p className="globe-hint" aria-hidden="true"><span>DRAG // ROTATE</span><span>SELECT // BREACH</span></p>}
+      <div className="network-pointer" aria-hidden="true" />
       <div className="globe-diagnostics" aria-hidden="true"><span>NET // ONLINE</span><span>NODES // 06</span><span>SIM_TRAFFIC // {reducedMotion ? 'PAUSED' : 'ACTIVE'}</span></div>
       {supported && !failed ? <WebGLBoundary fallback={fallback} onError={() => setFailed(true)}>
         <Canvas
           className="network-canvas"
           camera={{ position: [0, 0, 3.25], fov: 42, near: .1, far: 20 }}
           dpr={[1, 1.6]}
-          frameloop={active && !reducedMotion ? 'always' : 'demand'}
+          frameloop={active && !reducedMotion && stage !== 'application' && stage !== 'disconnecting' ? 'always' : 'demand'}
           gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
           fallback={fallback}
           onCreated={({ gl }) => { gl.setClearColor(0x000000, 0); onReady(); }}
         >
-          <NetworkScene reducedMotion={reducedMotion} active={active} rotation={rotation} nodeElements={nodeElements} onRoute={setAmbient} stage={stage} activeNodeId={activeNodeId} />
+          <NetworkScene reducedMotion={reducedMotion} active={active} rotation={rotation} nodeElements={nodeElements} targetElement={targetElement} hoveredNodeId={hovered} onRoute={setAmbient} stage={stage} activeNodeId={activeNodeId} />
         </Canvas>
         <div className="globe-node-layer">
           {portfolio.nodes.map((node) => <button
@@ -152,9 +154,11 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
           ><span className="globe-node-core" aria-hidden="true" /><span className="globe-node-label">{node.systemLabel}</span></button>)}
         </div>
       </WebGLBoundary> : fallback}
-      <div className="target-reticle" aria-hidden="true"><i /><i /><i /><i /></div>
+      <div className="target-reticle" ref={targetElement} aria-hidden="true">
+        <svg viewBox="0 0 48 48" focusable="false"><path d="M17 5H5v12M31 5h12v12M43 31v12H31M17 43H5V31"/><circle cx="24" cy="24" r="2"/></svg>
+        <div className="target-readout"><span>TARGET ACQUIRED</span><strong>{hovered ? portfolio.nodes.find((node) => node.id === hovered)?.systemLabel : ''}</strong></div>
+      </div>
       <p className="ambient-event" aria-live="polite">{ambient}</p>
-      {hovered && <div className="target-readout" aria-hidden="true"><span>◎ TARGET ACQUIRED</span><strong>{portfolio.nodes.find((node) => node.id === hovered)?.systemLabel}</strong></div>}
     </div>
     <NodeIndex onSelect={selectNode} />
   </section>;

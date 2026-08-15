@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type PropsWithChildren, type RefObject } from 'react';
-import { nodeIds, type NodeId } from '../../lib/portfolio-types';
+import type { NodeId } from '../../lib/portfolio-types';
+import { parseNodeHash } from '../../lib/system-routes';
 import { portfolio } from '../../data/portfolio';
 
 export type SystemStage = 'network' | 'targeting' | 'breaching' | 'entering' | 'application' | 'disconnecting' | 'returning';
@@ -19,11 +20,6 @@ interface PortfolioSystemValue {
 }
 
 const PortfolioSystemContext = createContext<PortfolioSystemValue | null>(null);
-
-export function parseNodeHash(hash = window.location.hash): NodeId | null {
-  const candidate = hash.match(/^#app\/([^/]+)/)?.[1];
-  return nodeIds.find((id) => id === candidate) ?? null;
-}
 
 export function PortfolioSystemProvider({ reducedMotion, children }: PropsWithChildren<{ reducedMotion: boolean }>) {
   const directNode = useMemo(() => parseNodeHash(), []);

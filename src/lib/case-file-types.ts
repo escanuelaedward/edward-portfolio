@@ -27,8 +27,6 @@ export interface CaseFile {
   title: string;
   category: string;
   filters: readonly CaseFilter[];
-  sourceDocument: string;
-  supplementalSource?: string;
   tools: readonly string[];
   archiveSummary: string;
   metadata: readonly { label: string; value: string }[];

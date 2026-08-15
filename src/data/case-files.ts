@@ -59,8 +59,6 @@ export const caseFiles: readonly CaseFile[] = [
     id: 'case-lab01', number: '01', lab: 'LAB01', slug: 'lab01',
     title: 'Network Exposure & Vulnerability Assessment',
     category: 'Network / Vulnerability Assessment', filters: ['network'],
-    sourceDocument: 'content/sources/case-files/LAB01-Cyber-SPOT-Report.docx',
-    supplementalSource: 'content/sources/case-files/LAB01-Evidence-Supplement.docx',
     tools: ['Network and OS scanning', 'Vulnerability scanning', 'Antivirus scanning', 'Firewall review'],
     archiveSummary: 'Network and operating-system scans documented exposed remote-access and file-sharing services, an SMB-related vulnerability, antivirus findings, and firewall review in a training scenario.',
     metadata: [
@@ -82,7 +80,6 @@ export const caseFiles: readonly CaseFile[] = [
     id: 'case-lab02', number: '02', lab: 'LAB02', slug: 'lab02',
     title: 'Hashing, Integrity & GPG Encryption',
     category: 'Cryptography / Data Protection', filters: ['crypto'],
-    sourceDocument: 'content/sources/case-files/LAB02-Cyber-SPOT-Report.docx',
     tools: ['MD5', 'SHA-1', 'SHA-256', 'GPG'],
     archiveSummary: 'Hash comparisons established and rechecked file-integrity baselines; GPG key generation, public-key exchange, encryption, and decryption demonstrated protected communication in a Linux virtual lab.',
     metadata: [
@@ -103,7 +100,6 @@ export const caseFiles: readonly CaseFile[] = [
     id: 'case-lab04', number: '04', lab: 'LAB04', slug: 'lab04',
     title: 'vsftpd Backdoor Exploitation',
     category: 'Offensive Security / System Exploitation', filters: ['offensive'],
-    sourceDocument: 'content/sources/case-files/LAB04-Cyber-SPOT-Report.docx',
     tools: ['Zenmap', 'Nessus', 'Metasploit', 'iptables'],
     archiveSummary: 'A controlled virtual-lab exercise documented discovery of exposed services, identification of the vsftpd backdoor, a Metasploit shell with root verification, a persistence demonstration, firewall review, and logging-based detection.',
     metadata: [
@@ -125,7 +121,6 @@ export const caseFiles: readonly CaseFile[] = [
     id: 'case-lab05', number: '05', lab: 'LAB05', slug: 'lab05',
     title: 'DVWA Web Application Exploitation',
     category: 'Web Application Security', filters: ['web', 'offensive'],
-    sourceDocument: 'content/sources/case-files/LAB05-Cyber-SPOT-Report.docx',
     tools: ['DVWA', 'MySQL', 'PuTTY'],
     archiveSummary: 'A DVWA exercise under Low security settings documented reflected XSS, SQL injection, database-account and hash exposure, backend access evidence, server-side file creation, command injection, and source-recommended countermeasures.',
     metadata: [
@@ -148,7 +143,6 @@ export const caseFiles: readonly CaseFile[] = [
     id: 'case-lab06', number: '06', lab: 'LAB06', slug: 'lab06',
     title: 'Malware Detection & Remediation',
     category: 'Malware / Endpoint Security', filters: ['defensive'],
-    sourceDocument: 'content/sources/case-files/LAB06-Cyber-SPOT-Report.docx',
     tools: ['AVG Business Security', 'Deep Scan', 'File Shield', 'Quarantine'],
     archiveSummary: 'AVG Business Security deep scans documented malware and Trojan findings, quarantine and removal, protection configuration, scheduled scans, and reporting limitations encountered during the controlled exercise.',
     metadata: [
@@ -169,7 +163,6 @@ export const caseFiles: readonly CaseFile[] = [
     id: 'case-lab10', number: '10', lab: 'LAB10', slug: 'lab10',
     title: 'Snort IDS Detection & Rule Configuration',
     category: 'Defensive Security / IDS', filters: ['defensive'],
-    sourceDocument: 'content/sources/case-files/LAB10-Cyber-SPOT-Report.docx',
     tools: ['Snort', 'Snorby', 'Nessus', 'vi'],
     archiveSummary: 'A controlled IDS exercise documented Snort configuration, Snorby monitoring, Nessus-generated traffic, alert and signature analysis, a custom SSH detection rule, and validation that the rule triggered.',
     metadata: [
