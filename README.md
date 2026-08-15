@@ -1,6 +1,6 @@
 # Edward Escanuela — Cybersecurity Portfolio
 
-Phase 7 adds a source-audited employment timeline for four verified roles, including a horizontal chronology initialization, an accessible scroll-responsive vertical timeline, and honest source-conflict documentation. Three application endpoints remain Phase 4 placeholders.
+Phase 8 adds a private-source-audited Academic Network covering 13 transcript terms and 40 course line items, a connected technical-course view, chronological academic record, and verified Fall 2025 Dean’s List artifact. Two application endpoints remain Phase 4 placeholders.
 
 ## Local development
 
@@ -18,4 +18,4 @@ npm run typecheck
 npm run build
 ```
 
-See `docs/ARCHITECTURE.md` for technical decisions; the source-specific provenance documents cover Case Files, Projects, and Experience. Phases 8–12 are intentionally not implemented.
+See `docs/ARCHITECTURE.md` for technical decisions; source-specific provenance documents cover Case Files, Projects, Experience, and Education. Phases 9–12 are intentionally not implemented.

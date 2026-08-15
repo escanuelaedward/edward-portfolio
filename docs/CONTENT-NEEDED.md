@@ -5,8 +5,8 @@ No values below should be inferred or fabricated.
 - Contact: preferred email, exact LinkedIn URL, GitHub URL/username, and resume PDF.
 - Identity: approved first-person `about.txt`, interests, and preferred role wording.
 - Experience: the four Phase 7 records are sourced. Still needed only if desired: employer-specific location confirmation, resolution of the documented UPS/Cracker Barrel title and range conflicts, and a future source confirming whether “Present” remains current after July 2026.
-- Education: transcript/course list with terms, statuses, grades approved for display, current coursework, and degree-audit pathway if degree progress is desired.
-- Achievement: official UNG source for Fall 2025 Dean's List criteria/wording and any supporting artifact.
+- Education: the Phase 8 transcript-derived record is complete. Still needed only if desired: a degree-audit source for percent-to-degree visualization or authoritative course descriptions.
+- Achievement: Fall 2025 Dean's List is transcript-verified. An authoritative criteria source would be needed before adding eligibility thresholds or explanatory criteria.
 - Case files: the six featured Word reports and their embedded screenshots are imported and audited. Still needed only if desired: authoritative course title/number metadata and the LAB06 Figures 9–11 referenced by the report but absent from its DOCX package.
 - Projects: the five Phase 6 records are audited. Still needed if desired: restoration/publication approval for the unavailable Hawks Brew repository and any additional approved project media.
 - Capabilities: capability list supported by the supplied reports/projects, exact lab outputs for reconstructions, and source code excerpts approved for display.

@@ -72,3 +72,11 @@ All core facts and navigation use semantic HTML outside the future canvas. Keybo
 - The final application uses ordinary vertical scrolling. A sticky semantic marker rail calls native `scrollIntoView`, while `IntersectionObserver` updates the active employer without scroll-jacking or a timeline dependency.
 - Boundary-year overlap remains visible because ranges are not converted into artificial non-overlapping months. Decorative workflow signals are CSS-only and explicitly labelled as concept models.
 - The Phase 6 application-handoff API now accepts an optional detail segment, allowing the career-direction marker to open the Case Files or Projects base application without returning to the globe.
+
+## Phase 8 academic network
+
+- `data/academics.ts` centralizes the transcript-derived profile, 13 terms, 40 course attempts, organizational areas, one supported project relationship, and verified recognition. Private transcript PDFs remain under `content/sources/education/` and are not served.
+- `features/education/` provides two complementary semantic views: a curated HTML/CSS course network and a complete chronological record using native table semantics with a mobile card presentation. No graph, transcript-parser, or animation runtime ships to visitors.
+- Course detail hashes (`#app/education/course/cybr2050-f25`) preserve Back/Forward and application-handoff origin. Closing a detail restores focus to its course control where practical.
+- A 760ms local identity/linking state settles the network on first session entry. Session storage suppresses replay; reduced motion begins ready.
+- Fall 2025 Dean’s List is an accessible CSS trophy/dialog with focus trapping, Escape closure, restoration, and a one-time short DOM/CSS confetti burst. Gold remains isolated to recognition UI.
