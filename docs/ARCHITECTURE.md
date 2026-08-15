@@ -48,3 +48,11 @@ The future application controller will hold the active node, transition state, p
 ## Accessibility and fallback
 
 All core facts and navigation use semantic HTML outside the future canvas. Keyboard navigation, focus visibility, reduced motion, touch layouts, and WebGL fallback are architectural requirements rather than final polish tasks.
+
+## Phase 5 case-file archive
+
+- `data/case-files.ts` is the centralized typed content layer for all six source-audited coursework records; presentation components do not contain report claims.
+- `features/case-files/` supplies the archive, report reader, lightweight concept diagrams, and evidence dialog. The module is lazy-loaded only for `CASE_FILES.NODE`, leaving the other application placeholders unchanged.
+- Detail hashes extend the Phase 4 strategy (`#app/case-files/lab04`). Browser Back returns a retrieved report to the archive, Forward restores it, and direct detail entry mounts the report without boot or breach replay.
+- Original DOCX files are retained under `content/sources/case-files/`. Their unmodified embedded raster assets are served from `public/evidence/`; provenance, SHA-256 hashes, and source limitations are recorded in `CASE-FILE-SOURCES.md`.
+- Report section tracking uses `IntersectionObserver`; evidence images use native lazy loading. No report animation library, additional canvas, or runtime document parser was added.

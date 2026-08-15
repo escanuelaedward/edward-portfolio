@@ -1,5 +1,7 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { usePortfolioSystem } from './PortfolioSystem';
+
+const CaseFilesApplication = lazy(() => import('../case-files/CaseFilesApplication'));
 
 export function ApplicationShell() {
   const { stage, activeNode, applicationFocusRef, requestDisconnect } = usePortfolioSystem();
@@ -7,7 +9,7 @@ export function ApplicationShell() {
 
   useEffect(() => {
     if (stage !== 'application') return;
-    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') requestDisconnect(); };
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape' && !document.querySelector('[role="dialog"][aria-modal="true"]')) requestDisconnect(); };
     window.addEventListener('keydown', escape);
     return () => window.removeEventListener('keydown', escape);
   }, [requestDisconnect, stage]);
@@ -20,11 +22,13 @@ export function ApplicationShell() {
       <button type="button" onClick={requestDisconnect} disabled={stage !== 'application'}>← DISCONNECT</button>
     </header>
     <main className="application-placeholder" id="application-content" tabIndex={-1} ref={applicationFocusRef}>
-      <span className="eyebrow">{activeNode.systemLabel} // APPLICATION LAYER</span>
-      <div className="application-state"><span>SESSION // ACTIVE</span><span>ACCESS // GRANTED</span></div>
-      <h1 id="application-title">{activeNode.heading}</h1>
-      <p>Content module pending.</p>
-      <span className="application-phase">APPLICATION DATA // FUTURE PHASE</span>
+      {activeNode.id === 'case-files' ? <Suspense fallback={<div className="case-module-loading" role="status">CASE_FILES.NODE // MOUNTING ARCHIVE...</div>}><CaseFilesApplication /></Suspense> : <>
+        <span className="eyebrow">{activeNode.systemLabel} // APPLICATION LAYER</span>
+        <div className="application-state"><span>SESSION // ACTIVE</span><span>ACCESS // GRANTED</span></div>
+        <h1 id="application-title">{activeNode.heading}</h1>
+        <p>Content module pending.</p>
+        <span className="application-phase">APPLICATION DATA // FUTURE PHASE</span>
+      </>}
     </main>
   </section>;
 }

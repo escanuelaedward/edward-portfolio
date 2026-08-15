@@ -19,7 +19,7 @@ export const portfolio: PortfolioData = {
   nodes: [
     { id: 'identity', systemLabel: 'IDENTITY.NODE', navigationLabel: 'Identity', heading: 'Identity', purpose: 'Profile, interests, and contact channels.', status: 'awaiting-source' },
     { id: 'experience', systemLabel: 'EXPERIENCE.NODE', navigationLabel: 'Experience', heading: 'Experience', purpose: 'A chronological record of verified employment.', status: 'awaiting-source' },
-    { id: 'case-files', systemLabel: 'CASE_FILES.NODE', navigationLabel: 'Case Files', heading: 'Case Files', purpose: 'Original coursework and lab evidence.', status: 'awaiting-source' },
+    { id: 'case-files', systemLabel: 'CASE_FILES.NODE', navigationLabel: 'Case Files', heading: 'Case Files', purpose: 'Original coursework and lab evidence.', status: 'verified', recordCount: 6 },
     { id: 'projects', systemLabel: 'PROJECTS.NODE', navigationLabel: 'Projects', heading: 'Projects', purpose: 'Verified projects with repository references.', status: 'awaiting-source' },
     { id: 'education', systemLabel: 'EDUCATION.NODE', navigationLabel: 'Education', heading: 'Education', purpose: 'Academic records and course relationships.', status: 'awaiting-source' },
     { id: 'capabilities', systemLabel: 'CAPABILITIES.NODE', navigationLabel: 'Capabilities', heading: 'Capabilities', purpose: 'Evidence-backed technical capabilities.', status: 'awaiting-source' },

@@ -1,4 +1,5 @@
 @import './tokens.css';
+@import './case-files.css';
 
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: dark; scroll-behavior: smooth; background: var(--color-bg); }

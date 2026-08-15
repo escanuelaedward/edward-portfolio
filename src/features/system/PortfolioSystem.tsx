@@ -20,7 +20,7 @@ interface PortfolioSystemValue {
 const PortfolioSystemContext = createContext<PortfolioSystemValue | null>(null);
 
 export function parseNodeHash(hash = window.location.hash): NodeId | null {
-  const candidate = hash.match(/^#app\/(.+)$/)?.[1];
+  const candidate = hash.match(/^#app\/([^/]+)/)?.[1];
   return nodeIds.find((id) => id === candidate) ?? null;
 }
 
@@ -109,7 +109,7 @@ export function PortfolioSystemProvider({ reducedMotion, children }: PropsWithCh
     if (stage !== 'application') return;
     if (pushedEntry.current) {
       pushedEntry.current = false;
-      window.history.back();
+      window.history.go(window.location.hash.split('/').length > 2 ? -2 : -1);
     } else {
       window.history.replaceState(null, '', '#home');
       beginDisconnect();

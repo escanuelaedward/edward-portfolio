@@ -28,7 +28,7 @@ export function HomeFoundation({ reducedMotion }: { reducedMotion: boolean }) {
               <span className="node-label">{node.systemLabel}</span>
               <h3>{node.heading}</h3><p>{node.purpose}</p>
               <button className="record-access" type="button" onClick={() => requestNodeAccess(node.id, 'records')}>Access node</button>
-              <span className="pending">Source data pending</span>
+              <span className="pending">{node.status === 'verified' ? `Evidence available${node.recordCount ? ` // ${String(node.recordCount).padStart(2, '0')} records` : ''}` : 'Source data pending'}</span>
             </article>
           ))}
         </div>

@@ -1,6 +1,6 @@
 # Edward Escanuela — Cybersecurity Portfolio
 
-Phase 4 adds the universal node-access lifecycle, globe breach transition, history-aware application shell, focus restoration, and six empty application endpoints.
+Phase 5 adds a source-audited Case Files evidence archive and Cyber SPOT Report viewer for six controlled coursework labs. It includes 58 original embedded evidence images, report history/deep links, keyboard-accessible navigation, and an accessible evidence dialog. The other five application endpoints remain Phase 4 placeholders.
 
 ## Local development
 
@@ -18,4 +18,4 @@ npm run typecheck
 npm run build
 ```
 
-See `docs/ARCHITECTURE.md` for technical decisions and `docs/CONTENT-NEEDED.md` for source material still required. Phases 5–12 are intentionally not implemented.
+See `docs/ARCHITECTURE.md` for technical decisions, `docs/CASE-FILE-SOURCES.md` for evidence provenance, and `docs/CONTENT-NEEDED.md` for source material still required. Phases 6–12 are intentionally not implemented.
