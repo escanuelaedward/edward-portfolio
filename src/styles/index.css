@@ -1,6 +1,7 @@
-@import './tokens.css';
-@import './case-files.css';
-@import './projects.css';
+@import url('./tokens.css');
+@import url('./case-files.css');
+@import url('./projects.css');
+@import url('./experience.css');
 
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: dark; scroll-behavior: smooth; background: var(--color-bg); }

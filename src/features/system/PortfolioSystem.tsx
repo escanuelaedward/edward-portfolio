@@ -14,7 +14,7 @@ interface PortfolioSystemValue {
   reducedMotion: boolean;
   applicationFocusRef: RefObject<HTMLElement | null>;
   requestNodeAccess: (nodeId: NodeId, source: AccessSource) => void;
-  requestApplicationHandoff: (nodeId: NodeId, detail: string, announcement: string) => void;
+  requestApplicationHandoff: (nodeId: NodeId, detail: string | undefined, announcement: string) => void;
   requestDisconnect: () => void;
 }
 
@@ -106,12 +106,12 @@ export function PortfolioSystemProvider({ reducedMotion, children }: PropsWithCh
     later(() => { setStage('application'); setAnnouncement(`${node.heading} application active`); }, 1280);
   }, [later, reducedMotion, stage]);
 
-  const requestApplicationHandoff = useCallback((nodeId: NodeId, detail: string, nextAnnouncement: string) => {
+  const requestApplicationHandoff = useCallback((nodeId: NodeId, detail: string | undefined, nextAnnouncement: string) => {
     if (stage !== 'application' || !activeNodeId || activeNodeId === nodeId) return;
     clearTimers();
     transitionLocked.current = true;
     const depth = (Number(window.history.state?.portfolioDepth) || 0) + 1;
-    window.history.pushState({ portfolioNode: nodeId, portfolioDepth: depth, portfolioNetworkOrigin: Boolean(window.history.state?.portfolioNetworkOrigin), applicationHandoff: true }, '', `#app/${nodeId}/${detail}`);
+    window.history.pushState({ portfolioNode: nodeId, portfolioDepth: depth, portfolioNetworkOrigin: Boolean(window.history.state?.portfolioNetworkOrigin), applicationHandoff: true }, '', `#app/${nodeId}${detail ? `/${detail}` : ''}`);
     setAnnouncement(nextAnnouncement);
     setStage('entering');
     later(() => {

@@ -64,3 +64,11 @@ All core facts and navigation use semantic HTML outside the future canvas. Keybo
 - History entries carry a small `portfolioDepth` value. Global Disconnect can therefore return to the network across directory, detail, and handoff entries without assuming a fixed number of history records.
 - `requestApplicationHandoff(nodeId, detail, announcement)` is the reusable provider boundary for application-to-application navigation. Phase 6 uses it for Projects → LAB04/LAB05 without remounting the network or replaying breach.
 - Repository links remain ordinary secure external anchors. No GitHub SDK, API polling, code highlighter, animation package, or additional canvas was added.
+
+## Phase 7 employment timeline
+
+- `data/employment.ts` is the centralized typed source of four verified employment records. Original comparison resumes remain private build-time provenance under `content/sources/experience/`; none are served publicly.
+- `features/experience/ExperienceApplication.tsx` owns a short local axis state (`horizontal → scanning → folding → vertical`). Completion is stored in session storage so returning to Experience or refreshing it does not replay the transformation.
+- The final application uses ordinary vertical scrolling. A sticky semantic marker rail calls native `scrollIntoView`, while `IntersectionObserver` updates the active employer without scroll-jacking or a timeline dependency.
+- Boundary-year overlap remains visible because ranges are not converted into artificial non-overlapping months. Decorative workflow signals are CSS-only and explicitly labelled as concept models.
+- The Phase 6 application-handoff API now accepts an optional detail segment, allowing the career-direction marker to open the Case Files or Projects base application without returning to the globe.
