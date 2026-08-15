@@ -38,7 +38,8 @@ export default function CaseFilesApplication() {
 
   const openCase = (caseFile: CaseFile, origin: HTMLButtonElement) => {
     archiveOrigin.current = origin;
-    window.history.pushState({ portfolioNode: 'case-files', caseDetail: true, caseArchiveEntry: true }, '', `#app/case-files/${caseFile.slug}`);
+    const depth = (Number(window.history.state?.portfolioDepth) || 0) + 1;
+    window.history.pushState({ portfolioNode: 'case-files', caseDetail: true, caseArchiveEntry: true, portfolioDepth: depth, portfolioNetworkOrigin: Boolean(window.history.state?.portfolioNetworkOrigin) }, '', `#app/case-files/${caseFile.slug}`);
     if (reducedMotion) { setActiveCase(caseFile); return; }
     setRetrieving(caseFile);
     timer.current = window.setTimeout(() => { setRetrieving(null); setActiveCase(caseFile); }, 540);

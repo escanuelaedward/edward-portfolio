@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import { usePortfolioSystem } from './PortfolioSystem';
 
 const CaseFilesApplication = lazy(() => import('../case-files/CaseFilesApplication'));
+const ProjectsApplication = lazy(() => import('../projects/ProjectsApplication'));
 
 export function ApplicationShell() {
   const { stage, activeNode, applicationFocusRef, requestDisconnect } = usePortfolioSystem();
@@ -22,7 +23,7 @@ export function ApplicationShell() {
       <button type="button" onClick={requestDisconnect} disabled={stage !== 'application'}>← DISCONNECT</button>
     </header>
     <main className="application-placeholder" id="application-content" tabIndex={-1} ref={applicationFocusRef}>
-      {activeNode.id === 'case-files' ? <Suspense fallback={<div className="case-module-loading" role="status">CASE_FILES.NODE // MOUNTING ARCHIVE...</div>}><CaseFilesApplication /></Suspense> : <>
+      {activeNode.id === 'case-files' ? <Suspense fallback={<div className="case-module-loading" role="status">CASE_FILES.NODE // MOUNTING ARCHIVE...</div>}><CaseFilesApplication /></Suspense> : activeNode.id === 'projects' ? <Suspense fallback={<div className="case-module-loading" role="status">PROJECTS.NODE // ESTABLISHING UPLINK...</div>}><ProjectsApplication /></Suspense> : <>
         <span className="eyebrow">{activeNode.systemLabel} // APPLICATION LAYER</span>
         <div className="application-state"><span>SESSION // ACTIVE</span><span>ACCESS // GRANTED</span></div>
         <h1 id="application-title">{activeNode.heading}</h1>

@@ -14,6 +14,7 @@ interface PortfolioSystemValue {
   reducedMotion: boolean;
   applicationFocusRef: RefObject<HTMLElement | null>;
   requestNodeAccess: (nodeId: NodeId, source: AccessSource) => void;
+  requestApplicationHandoff: (nodeId: NodeId, detail: string, announcement: string) => void;
   requestDisconnect: () => void;
 }
 
@@ -49,7 +50,7 @@ export function PortfolioSystemProvider({ reducedMotion, children }: PropsWithCh
   const openDirect = useCallback((nodeId: NodeId) => {
     clearTimers();
     transitionLocked.current = true;
-    pushedEntry.current = false;
+    pushedEntry.current = Boolean(window.history.state?.portfolioNetworkOrigin);
     setActiveNodeId(nodeId);
     setBreachStep(4);
     setStage('application');
@@ -87,7 +88,7 @@ export function PortfolioSystemProvider({ reducedMotion, children }: PropsWithCh
     setStage('targeting');
     setAnnouncement(`Opening ${node.heading}`);
     if (source !== 'history') {
-      window.history.pushState({ portfolioNode: nodeId }, '', `#app/${nodeId}`);
+      window.history.pushState({ portfolioNode: nodeId, portfolioDepth: 1, portfolioNetworkOrigin: true }, '', `#app/${nodeId}`);
       pushedEntry.current = true;
     }
 
@@ -105,11 +106,27 @@ export function PortfolioSystemProvider({ reducedMotion, children }: PropsWithCh
     later(() => { setStage('application'); setAnnouncement(`${node.heading} application active`); }, 1280);
   }, [later, reducedMotion, stage]);
 
+  const requestApplicationHandoff = useCallback((nodeId: NodeId, detail: string, nextAnnouncement: string) => {
+    if (stage !== 'application' || !activeNodeId || activeNodeId === nodeId) return;
+    clearTimers();
+    transitionLocked.current = true;
+    const depth = (Number(window.history.state?.portfolioDepth) || 0) + 1;
+    window.history.pushState({ portfolioNode: nodeId, portfolioDepth: depth, portfolioNetworkOrigin: Boolean(window.history.state?.portfolioNetworkOrigin), applicationHandoff: true }, '', `#app/${nodeId}/${detail}`);
+    setAnnouncement(nextAnnouncement);
+    setStage('entering');
+    later(() => {
+      setActiveNodeId(nodeId);
+      setBreachStep(4);
+      setStage('application');
+      setAnnouncement(`${portfolio.nodes.find((node) => node.id === nodeId)?.heading} application active`);
+    }, reducedMotion ? 90 : 320);
+  }, [activeNodeId, clearTimers, later, reducedMotion, stage]);
+
   const requestDisconnect = useCallback(() => {
     if (stage !== 'application') return;
     if (pushedEntry.current) {
       pushedEntry.current = false;
-      window.history.go(window.location.hash.split('/').length > 2 ? -2 : -1);
+      window.history.go(-(Number(window.history.state?.portfolioDepth) || 1));
     } else {
       window.history.replaceState(null, '', '#home');
       beginDisconnect();
@@ -120,7 +137,7 @@ export function PortfolioSystemProvider({ reducedMotion, children }: PropsWithCh
     const handleHistory = () => {
       const nodeId = parseNodeHash();
       if (nodeId) {
-        if (nodeId !== activeNodeId || stage === 'network') openDirect(nodeId);
+        if (nodeId !== activeNodeId || stage !== 'application') openDirect(nodeId);
       } else if (stage !== 'network') {
         beginDisconnect();
       }
@@ -140,7 +157,7 @@ export function PortfolioSystemProvider({ reducedMotion, children }: PropsWithCh
   useEffect(() => () => clearTimers(), [clearTimers]);
 
   const activeNode = portfolio.nodes.find((node) => node.id === activeNodeId) ?? null;
-  const value = useMemo<PortfolioSystemValue>(() => ({ stage, activeNodeId, activeNode, breachStep, announcement, reducedMotion, applicationFocusRef, requestNodeAccess, requestDisconnect }), [activeNode, activeNodeId, announcement, breachStep, reducedMotion, requestDisconnect, requestNodeAccess, stage]);
+  const value = useMemo<PortfolioSystemValue>(() => ({ stage, activeNodeId, activeNode, breachStep, announcement, reducedMotion, applicationFocusRef, requestNodeAccess, requestApplicationHandoff, requestDisconnect }), [activeNode, activeNodeId, announcement, breachStep, reducedMotion, requestApplicationHandoff, requestDisconnect, requestNodeAccess, stage]);
   return <PortfolioSystemContext.Provider value={value}>{children}</PortfolioSystemContext.Provider>;
 }
 

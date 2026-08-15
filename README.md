@@ -1,6 +1,6 @@
 # Edward Escanuela — Cybersecurity Portfolio
 
-Phase 5 adds a source-audited Case Files evidence archive and Cyber SPOT Report viewer for six controlled coursework labs. It includes 58 original embedded evidence images, report history/deep links, keyboard-accessible navigation, and an accessible evidence dialog. The other five application endpoints remain Phase 4 placeholders.
+Phase 6 adds a source-audited Repository Uplink for five projects, concise project inspection, safe public-repository links, and reusable cross-application handoffs into supporting Case Files. The remaining four application endpoints stay as Phase 4 placeholders.
 
 ## Local development
 
@@ -18,4 +18,4 @@ npm run typecheck
 npm run build
 ```
 
-See `docs/ARCHITECTURE.md` for technical decisions, `docs/CASE-FILE-SOURCES.md` for evidence provenance, and `docs/CONTENT-NEEDED.md` for source material still required. Phases 6–12 are intentionally not implemented.
+See `docs/ARCHITECTURE.md` for technical decisions, `docs/CASE-FILE-SOURCES.md` and `docs/PROJECT-SOURCES.md` for provenance, and `docs/CONTENT-NEEDED.md` for source material still required. Phases 7–12 are intentionally not implemented.

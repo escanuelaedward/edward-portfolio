@@ -56,3 +56,11 @@ All core facts and navigation use semantic HTML outside the future canvas. Keybo
 - Detail hashes extend the Phase 4 strategy (`#app/case-files/lab04`). Browser Back returns a retrieved report to the archive, Forward restores it, and direct detail entry mounts the report without boot or breach replay.
 - Original DOCX files are retained under `content/sources/case-files/`. Their unmodified embedded raster assets are served from `public/evidence/`; provenance, SHA-256 hashes, and source limitations are recorded in `CASE-FILE-SOURCES.md`.
 - Report section tracking uses `IntersectionObserver`; evidence images use native lazy loading. No report animation library, additional canvas, or runtime document parser was added.
+
+## Phase 6 repository uplink
+
+- `data/projects.ts` is the centralized typed content layer for five repository-audited records. `features/projects/` provides a lightweight directory, detail reader, and CSS-only source-path diagrams; the module is lazy-loaded only for `PROJECTS.NODE`.
+- Project detail hashes extend the existing strategy (`#app/projects/daily-quote-notifier`). Detail state is restored directly on refresh and maintains directory-level Back/Forward behavior.
+- History entries carry a small `portfolioDepth` value. Global Disconnect can therefore return to the network across directory, detail, and handoff entries without assuming a fixed number of history records.
+- `requestApplicationHandoff(nodeId, detail, announcement)` is the reusable provider boundary for application-to-application navigation. Phase 6 uses it for Projects → LAB04/LAB05 without remounting the network or replaying breach.
+- Repository links remain ordinary secure external anchors. No GitHub SDK, API polling, code highlighter, animation package, or additional canvas was added.
