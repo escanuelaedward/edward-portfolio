@@ -22,7 +22,7 @@ export const portfolio: PortfolioData = {
     { id: 'case-files', systemLabel: 'CASE_FILES.NODE', navigationLabel: 'Case Files', heading: 'Case Files', purpose: 'Original coursework and lab evidence.', status: 'verified', recordCount: 6 },
     { id: 'projects', systemLabel: 'PROJECTS.NODE', navigationLabel: 'Projects', heading: 'Projects', purpose: 'Verified projects with repository references.', status: 'verified', recordCount: 5 },
     { id: 'education', systemLabel: 'EDUCATION.NODE', navigationLabel: 'Education', heading: 'Education', purpose: 'Academic records and course relationships.', status: 'verified', recordCount: 40 },
-    { id: 'capabilities', systemLabel: 'CAPABILITIES.NODE', navigationLabel: 'Capabilities', heading: 'Capabilities', purpose: 'Evidence-backed technical capabilities.', status: 'awaiting-source' },
+    { id: 'capabilities', systemLabel: 'CAPABILITIES.NODE', navigationLabel: 'Capabilities', heading: 'Capabilities', purpose: 'Evidence-backed technical capabilities.', status: 'verified', recordCount: 12 },
   ],
   achievements: [
     { id: 'fall-2025-deans-list', title: "Dean's List", institution: 'University of North Georgia', term: 'Fall 2025', status: 'verified' },

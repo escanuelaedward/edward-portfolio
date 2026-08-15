@@ -3,6 +3,7 @@
 @import url('./projects.css');
 @import url('./experience.css');
 @import url('./education.css');
+@import url('./capabilities.css');
 
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: dark; scroll-behavior: smooth; background: var(--color-bg); }
