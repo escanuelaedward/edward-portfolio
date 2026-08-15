@@ -6,6 +6,7 @@ const ProjectsApplication = lazy(() => import('../projects/ProjectsApplication')
 const ExperienceApplication = lazy(() => import('../experience/ExperienceApplication'));
 const EducationApplication = lazy(() => import('../education/EducationApplication'));
 const CapabilitiesApplication = lazy(() => import('../capabilities/CapabilitiesApplication'));
+const IdentityApplication = lazy(() => import('../identity/IdentityApplication'));
 
 export function ApplicationShell() {
   const { stage, activeNode, applicationFocusRef, requestDisconnect } = usePortfolioSystem();
@@ -26,7 +27,7 @@ export function ApplicationShell() {
       <button type="button" onClick={requestDisconnect} disabled={stage !== 'application'}>← DISCONNECT</button>
     </header>
     <main className="application-placeholder" id="application-content" tabIndex={-1} ref={applicationFocusRef}>
-      {activeNode.id === 'case-files' ? <Suspense fallback={<div className="case-module-loading" role="status">CASE_FILES.NODE // MOUNTING ARCHIVE...</div>}><CaseFilesApplication /></Suspense> : activeNode.id === 'projects' ? <Suspense fallback={<div className="case-module-loading" role="status">PROJECTS.NODE // ESTABLISHING UPLINK...</div>}><ProjectsApplication /></Suspense> : activeNode.id === 'experience' ? <Suspense fallback={<div className="case-module-loading" role="status">EXPERIENCE.NODE // LOADING EMPLOYMENT SIGNAL...</div>}><ExperienceApplication /></Suspense> : activeNode.id === 'education' ? <Suspense fallback={<div className="case-module-loading" role="status">EDUCATION.NODE // RESOLVING DEGREE PATH...</div>}><EducationApplication /></Suspense> : activeNode.id === 'capabilities' ? <Suspense fallback={<div className="case-module-loading" role="status">CAPABILITIES.NODE // VERIFYING SOURCES...</div>}><CapabilitiesApplication /></Suspense> : <>
+      {activeNode.id === 'case-files' ? <Suspense fallback={<div className="case-module-loading" role="status">CASE_FILES.NODE // MOUNTING ARCHIVE...</div>}><CaseFilesApplication /></Suspense> : activeNode.id === 'projects' ? <Suspense fallback={<div className="case-module-loading" role="status">PROJECTS.NODE // ESTABLISHING UPLINK...</div>}><ProjectsApplication /></Suspense> : activeNode.id === 'experience' ? <Suspense fallback={<div className="case-module-loading" role="status">EXPERIENCE.NODE // LOADING EMPLOYMENT SIGNAL...</div>}><ExperienceApplication /></Suspense> : activeNode.id === 'education' ? <Suspense fallback={<div className="case-module-loading" role="status">EDUCATION.NODE // RESOLVING DEGREE PATH...</div>}><EducationApplication /></Suspense> : activeNode.id === 'capabilities' ? <Suspense fallback={<div className="case-module-loading" role="status">CAPABILITIES.NODE // VERIFYING SOURCES...</div>}><CapabilitiesApplication /></Suspense> : activeNode.id === 'identity' ? <Suspense fallback={<div className="case-module-loading" role="status">IDENTITY.NODE // RESOLVING PUBLIC SIGNAL...</div>}><IdentityApplication /></Suspense> : <>
         <span className="eyebrow">{activeNode.systemLabel} // APPLICATION LAYER</span>
         <div className="application-state"><span>SESSION // ACTIVE</span><span>ACCESS // GRANTED</span></div>
         <h1 id="application-title">{activeNode.heading}</h1>

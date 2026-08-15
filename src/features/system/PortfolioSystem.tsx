@@ -13,7 +13,7 @@ interface PortfolioSystemValue {
   announcement: string;
   reducedMotion: boolean;
   applicationFocusRef: RefObject<HTMLElement | null>;
-  requestNodeAccess: (nodeId: NodeId, source: AccessSource) => void;
+  requestNodeAccess: (nodeId: NodeId, source: AccessSource, detail?: string) => void;
   requestApplicationHandoff: (nodeId: NodeId, detail: string | undefined, announcement: string) => void;
   requestDisconnect: () => void;
 }
@@ -77,7 +77,7 @@ export function PortfolioSystemProvider({ reducedMotion, children }: PropsWithCh
     }, complete);
   }, [clearTimers, later, reducedMotion, stage]);
 
-  const requestNodeAccess = useCallback((nodeId: NodeId, source: AccessSource) => {
+  const requestNodeAccess = useCallback((nodeId: NodeId, source: AccessSource, detail?: string) => {
     if (transitionLocked.current || stage !== 'network') return;
     const node = portfolio.nodes.find((item) => item.id === nodeId);
     if (!node) return;
@@ -88,7 +88,7 @@ export function PortfolioSystemProvider({ reducedMotion, children }: PropsWithCh
     setStage('targeting');
     setAnnouncement(`Opening ${node.heading}`);
     if (source !== 'history') {
-      window.history.pushState({ portfolioNode: nodeId, portfolioDepth: 1, portfolioNetworkOrigin: true }, '', `#app/${nodeId}`);
+      window.history.pushState({ portfolioNode: nodeId, portfolioDepth: 1, portfolioNetworkOrigin: true }, '', `#app/${nodeId}${detail ? `/${detail}` : ''}`);
       pushedEntry.current = true;
     }
 

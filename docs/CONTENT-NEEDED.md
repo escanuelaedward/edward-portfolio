@@ -2,8 +2,8 @@
 
 No values below should be inferred or fabricated.
 
-- Contact: preferred email, exact LinkedIn URL, GitHub URL/username, and resume PDF.
-- Identity: approved first-person `about.txt`, interests, and preferred role wording.
+- Contact: email, LinkedIn, and GitHub are verified and published in Phase 10. A privacy-reviewed public resume artifact remains needed.
+- Identity: Phase 10 uses a short source-grounded introduction and the approved Cybersecurity / Information Technology direction. Optional personal interests still require explicit approval.
 - Experience: the four Phase 7 records are sourced. Still needed only if desired: employer-specific location confirmation, resolution of the documented UPS/Cracker Barrel title and range conflicts, and a future source confirming whether “Present” remains current after July 2026.
 - Education: the Phase 8 transcript-derived record is complete. Still needed only if desired: a degree-audit source for percent-to-degree visualization or authoritative course descriptions.
 - Achievement: Fall 2025 Dean's List is transcript-verified. An authoritative criteria source would be needed before adding eligibility thresholds or explanatory criteria.

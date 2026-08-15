@@ -1,0 +1,1 @@
+export function IdentityArtifact(){return <div className="identity-artifact" aria-hidden="true"><div><span>E</span><span>E</span></div>{Array.from({length:6},(_,index)=><i key={index}/>) }<b>PUBLIC IDENTITY // VERIFIED SOURCES</b></div>}

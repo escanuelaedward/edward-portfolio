@@ -77,7 +77,7 @@ export function WhoamiTerminal({ reducedMotion, networkReady }: WhoamiTerminalPr
     setCommand('');
     if (result === 'clear') { setHistory([]); return; }
     setHistory((current) => [...current.slice(-3), { id: Date.now(), command: normalized, lines: result.lines, emphasis: result.emphasis }]);
-    if (result.target) window.setTimeout(() => requestNodeAccess(result.target!, 'terminal'), result.emphasis ? 650 : 100);
+    if (result.target) window.setTimeout(() => requestNodeAccess(result.target!, 'terminal', result.detail), result.emphasis ? 650 : 100);
   };
 
   return (

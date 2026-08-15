@@ -1,4 +1,5 @@
 import type { PortfolioData } from '../lib/portfolio-types';
+import { publicIdentity } from './public-identity';
 
 /** Only facts explicitly supplied in the product specification belong here. */
 export const portfolio: PortfolioData = {
@@ -10,14 +11,14 @@ export const portfolio: PortfolioData = {
     expectedGraduation: 'May 2027',
     about: null,
     links: {
-      email: { label: 'Email', href: null, status: 'awaiting-source' },
-      github: { label: 'GitHub', href: null, status: 'awaiting-source' },
-      linkedin: { label: 'LinkedIn', href: null, status: 'awaiting-source' },
+      email: { label: 'Email', href: publicIdentity.contacts.find((item) => item.type === 'email')?.href ?? null, status: 'verified' },
+      github: { label: 'GitHub', href: publicIdentity.contacts.find((item) => item.type === 'github')?.href ?? null, status: 'verified' },
+      linkedin: { label: 'LinkedIn', href: publicIdentity.contacts.find((item) => item.type === 'linkedin')?.href ?? null, status: 'verified' },
       resume: { label: 'Resume', href: null, status: 'awaiting-source' },
     },
   },
   nodes: [
-    { id: 'identity', systemLabel: 'IDENTITY.NODE', navigationLabel: 'Identity', heading: 'Identity', purpose: 'Profile, interests, and contact channels.', status: 'awaiting-source' },
+    { id: 'identity', systemLabel: 'IDENTITY.NODE', navigationLabel: 'Identity', heading: 'Identity', purpose: 'Public professional identity and verified contact channels.', status: 'verified' },
     { id: 'experience', systemLabel: 'EXPERIENCE.NODE', navigationLabel: 'Experience', heading: 'Experience', purpose: 'A chronological record of verified employment.', status: 'verified', recordCount: 4 },
     { id: 'case-files', systemLabel: 'CASE_FILES.NODE', navigationLabel: 'Case Files', heading: 'Case Files', purpose: 'Original coursework and lab evidence.', status: 'verified', recordCount: 6 },
     { id: 'projects', systemLabel: 'PROJECTS.NODE', navigationLabel: 'Projects', heading: 'Projects', purpose: 'Verified projects with repository references.', status: 'verified', recordCount: 5 },

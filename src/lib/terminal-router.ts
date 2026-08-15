@@ -4,6 +4,7 @@ import type { NodeId } from './portfolio-types';
 export interface TerminalResult {
   lines: readonly string[];
   target?: NodeId;
+  detail?: string;
   emphasis?: boolean;
 }
 
@@ -32,18 +33,19 @@ export function routeTerminalCommand(input: string): TerminalResult | 'clear' {
   if (command === 'clear') return 'clear';
   if (command === 'help') return { lines: ['Available: help, whoami, identity, about, education, experience, projects, skills, casefiles, contact, resume, clear'] };
   if (command === 'whoami') return { lines: [portfolio.profile.name.toUpperCase(), portfolio.profile.role, portfolio.profile.institution] };
-  if (command === 'sudo hire') return { lines: ['usage: sudo hire edward'] };
+  if (command.startsWith('sudo hire') && command !== 'sudo hire edward') return { lines: ['target not found.', 'usage: sudo hire edward'] };
   if (command === 'sudo hire edward') {
     return {
-      lines: ['[sudo] requesting elevated privileges...', '', 'checking qualifications...', 'checking availability...', 'checking contact channels...', '', 'ACCESS GRANTED', '', 'excellent choice.', 'Contact channels are awaiting source data. Opening the recruitment state…'],
+      lines: ['authorization request acknowledged.', 'purpose // recruitment', 'target // EDWARD ESCANUELA', '', 'ACCESS GRANTED', 'opening recruitment channel...'],
       target: 'identity',
+      detail: 'recruitment',
       emphasis: true,
     };
   }
   if (command === 'ping edward') return { lines: ['Reply from EDWARD: online — latency < 1ms', 'Portfolio interface is operational.'] };
 
   const route = routes[command];
-  if (route) return { lines: [`${route.label} selected.`, 'Verified content is pending source material. Opening placeholder…'], target: route.target };
+  if (route) return { lines: [`${route.label} selected.`, 'Opening verified application record…'], target: route.target, detail: command === 'contact' || command === 'resume' ? 'recruitment' : undefined };
   if (!command) return { lines: [] };
   return { lines: [`command not found: ${command}`, "Type 'help' for available commands."] };
 }
