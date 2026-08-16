@@ -89,7 +89,7 @@ All core facts and navigation use semantic HTML outside the future canvas. Keybo
 ## Phase 10 public identity
 
 - `data/public-identity.ts` is the single public contact/identity source. Identity derives portfolio counts from centralized records and routes recruitment entry through `#app/identity/recruitment`.
-- `sudo hire edward`, `contact`, and `resume` remain predefined terminal commands. They cannot execute arbitrary shell input; the resume state remains pending because no privacy-reviewed public artifact exists.
+- `sudo hire edward`, `contact`, and `resume` remain predefined terminal commands. They cannot execute arbitrary shell input. The resume route opens recruitment, where a sanitized public PDF provides separate view and download actions.
 
 ## Phase 11 release architecture
 

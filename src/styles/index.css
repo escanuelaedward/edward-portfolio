@@ -138,7 +138,7 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 2rem
 .breach-terminal-status { position: absolute; left: var(--page-gutter); bottom: 12%; display: grid; gap: .4rem; padding: .8rem 1rem; color: var(--color-cyan); background: rgba(3,8,12,.68); border-left: 1px solid var(--border-subtle); font-size: .58rem; }
 .breach-overlay.is-entering { animation: breach-out 480ms var(--ease-system) both; }
 
-.application-shell { position: fixed; inset: 0; z-index: 75; overflow: auto; color: var(--color-text); background: radial-gradient(circle at 72% 38%, rgba(56,139,255,.08), transparent 34%), linear-gradient(135deg, #05070a, #060910 65%, #080711); font-family: var(--font-display); }
+.application-shell { --application-header-height: 3.5rem; --application-scroll-offset: calc(var(--application-header-height) + 1rem); position: fixed; inset: 0; z-index: 75; overflow: auto; scroll-padding-top: var(--application-scroll-offset); color: var(--color-text); background: radial-gradient(circle at 72% 38%, rgba(56,139,255,.08), transparent 34%), linear-gradient(135deg, #05070a, #060910 65%, #080711); font-family: var(--font-display); }
 .application-shell::before { content: ''; position: fixed; inset: 0; pointer-events: none; opacity: .03; background: repeating-linear-gradient(0deg, transparent 0 3px, #fff 4px); }
 .application-shell.is-entering { opacity: .25; transform: scale(.985); }
 .application-shell.is-application { z-index: 110; animation: application-in 240ms var(--ease-system) both; }
@@ -147,6 +147,7 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 2rem
 .application-session-header span:first-child { color: var(--color-cyan); }
 .application-session-header button { min-height: 2.25rem; padding: .45rem .7rem; color: var(--color-text); background: transparent; border: 1px solid var(--border-subtle); cursor: pointer; font: .58rem var(--font-mono); letter-spacing: .1em; }
 .application-placeholder { min-height: calc(100svh - 3.5rem); padding: clamp(5rem, 13vh, 10rem) var(--page-gutter); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; outline: 0; }
+.application-placeholder :where([id]) { scroll-margin-top: var(--application-scroll-offset); }
 .application-placeholder::before { content: ''; width: min(44rem, 70vw); height: 1px; margin-bottom: 2rem; background: linear-gradient(90deg, var(--color-cyan), var(--color-violet), transparent); }
 .application-state { display: flex; gap: 1.5rem; margin: 1.5rem 0; color: var(--color-muted); font: .58rem var(--font-mono); letter-spacing: .1em; }
 .application-placeholder h1 { margin: .4rem 0 1rem; font-size: clamp(3.4rem, 10vw, 9rem); line-height: .85; letter-spacing: -.065em; text-transform: uppercase; }
@@ -220,6 +221,7 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 2rem
   .breach-target { top: 11%; right: 1rem; }
   .breach-status { right: 1rem; bottom: 13%; width: calc(100vw - 2rem); }
   .breach-terminal-status { left: 1rem; bottom: 34%; max-width: calc(100vw - 2rem); }
+  .application-shell { --application-header-height: 4.25rem; --application-scroll-offset: calc(var(--application-header-height) + .75rem); }
   .application-session-header { grid-template-columns: 1fr auto; min-height: 4.25rem; padding-inline: 1rem; }
   .application-session-header span:nth-child(2) { display: none; }
   .application-session-header button { min-height: 2.75rem; }

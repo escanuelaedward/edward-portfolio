@@ -14,7 +14,7 @@ Phase 10 publishes only professional information verified by approved portfolio 
 | Email | Current technical and sales resumes | `escanuelaedward@gmail.com` |
 | LinkedIn | Current technical resume | `https://www.linkedin.com/in/edwardescanuela` |
 | GitHub | Current technical resume and verified public project repositories | `https://github.com/escanuelaedward` |
-| Resume | Current technical resume | Not published. The available DOCX contains a phone number and has no separately approved public/redacted artifact. |
+| Resume | Current technical resume plus approved Phase 5–9 centralized records | A newly authored sanitized public PDF is published at `/resume/edward-escanuela-resume.pdf`. The original DOCX remains private and unchanged. |
 
 ## Evidence snapshot
 
@@ -29,7 +29,14 @@ Counts are read at runtime from `src/data/portfolio.ts`; they are not duplicated
 
 ## Privacy exclusions
 
-The public application intentionally excludes phone number, city/ZIP, street address, student and transcript identifiers, birth date, citizenship, employment authorization, private email, private repository data, source-document paths, application-profile data, credentials, and ProsperAI information. No résumé file was copied to `public/`.
+The public application intentionally excludes phone number, city/ZIP, street address, student and transcript identifiers, birth date, citizenship, employment authorization, private email, private repository data, source-document paths, application-profile data, credentials, and ProsperAI information. The public PDF uses only the approved generalized region, public contact channels, centralized portfolio claims, and documented employment/academic facts. The original résumé files were not copied to `public/`.
+
+## Public resume generation
+
+- Reproducible sanitized source: `content/release/public-resume.html`.
+- Public artifact: `public/resume/edward-escanuela-resume.pdf` — one page, 88,016 bytes, SHA-256 `942D2AAB50DA0E6AA2817E4A1710C22D734B3AD2C523E717FC37CA6EC79AFF2C`.
+- The technical resume supplied identity, education, public-contact, and project context. Current centralized Case Files, Projects, Experience, Education, and Capabilities records control wording where they provide stronger audited evidence.
+- Phone, Lavonia/city detail, ZIP, Dahlonega location detail, private identifiers, and unsupported broad skills were removed. Controlled-lab and simulated-data boundaries are explicit.
 
 ## Sources inspected
 

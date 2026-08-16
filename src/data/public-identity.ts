@@ -11,6 +11,6 @@ export const publicIdentity:PublicIdentity={
     {type:'email',label:'Email',value:'escanuelaedward@gmail.com',href:'mailto:escanuelaedward@gmail.com',external:false,status:'available'},
     {type:'linkedin',label:'LinkedIn',value:'linkedin.com/in/edwardescanuela',href:'https://www.linkedin.com/in/edwardescanuela',external:true,status:'available'},
     {type:'github',label:'GitHub',value:'github.com/escanuelaedward',href:'https://github.com/escanuelaedward',external:true,status:'available'},
-    {type:'resume',label:'Resume',value:'Public artifact pending privacy approval',href:null,external:false,status:'pending'},
+    {type:'resume',label:'Resume',value:'Sanitized public PDF',href:'/resume/edward-escanuela-resume.pdf',external:true,status:'available'},
   ]
 };

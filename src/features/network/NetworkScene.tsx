@@ -11,6 +11,8 @@ export interface RotationController {
   velocityX: number;
   velocityY: number;
   dragging: boolean;
+  zoom: number;
+  zoomTarget: number;
 }
 
 interface NetworkSceneProps {
@@ -124,6 +126,10 @@ export function NetworkScene({ reducedMotion, active, rotation, nodeElements, ta
     const control = rotation.current;
     const frameDelta = Math.min(delta, .05);
     elapsed.current += frameDelta;
+    control.zoom = reducedMotion ? control.zoomTarget : THREE.MathUtils.damp(control.zoom, control.zoomTarget, 9, frameDelta);
+    const networkCameraDistance = THREE.MathUtils.mapLinear(control.zoom, .86, 1.16, 3.86, 3.42);
+    const desiredCameraDistance = stage === 'network' || stage === 'returning' ? networkCameraDistance : 3.25;
+    camera.position.z = reducedMotion ? desiredCameraDistance : THREE.MathUtils.damp(camera.position.z, desiredCameraDistance, 9, frameDelta);
 
     const transitioning = stage !== 'network';
     const targetNode = globeNodes.find((node) => node.id === activeNodeId);

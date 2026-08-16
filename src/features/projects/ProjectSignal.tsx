@@ -10,7 +10,7 @@ const signalLabels: Record<ProjectVisual, readonly string[]> = {
 
 export function ProjectSignal({ type }: { type: ProjectVisual }) {
   return <div className={`project-signal project-signal--${type}`} aria-hidden="true">
-    <span className="project-signal-label">CONCEPT PATH // DECORATIVE</span>
+    <span className="project-signal-label">WORKFLOW // CONCEPT MODEL</span>
     <div className="project-signal-track">
       {signalLabels[type].map((label, index) => <span className="project-signal-node" key={label} style={{ '--signal-index': index } as React.CSSProperties}><i />{label}</span>)}
     </div>

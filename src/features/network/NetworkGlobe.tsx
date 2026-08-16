@@ -57,12 +57,13 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
   const region = useRef<HTMLDivElement>(null);
   const nodeElements = useRef<Partial<Record<NodeId, HTMLButtonElement>>>({});
   const targetElement = useRef<HTMLDivElement>(null);
-  const rotation = useRef<RotationController>({ deltaX: 0, deltaY: 0, velocityX: 0, velocityY: 0, dragging: false });
+  const rotation = useRef<RotationController>({ deltaX: 0, deltaY: 0, velocityX: 0, velocityY: 0, dragging: false, zoom: 1, zoomTarget: 1 });
   const pointer = useRef({ id: -1, x: 0, y: 0, time: 0 });
   const [supported] = useState(hasWebGL);
   const [active, setActive] = useState(true);
   const [hovered, setHovered] = useState<NodeId | null>(null);
   const [interacted, setInteracted] = useState(false);
+  const [, requestInteractionFrame] = useState(0);
   const [ambient, setAmbient] = useState('NETWORK STATUS  ·  STABLE');
   const [failed, setFailed] = useState(!supported);
 
@@ -78,6 +79,26 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
   }, []);
 
   useEffect(() => { if (failed) onReady(); }, [failed, onReady]);
+
+  useEffect(() => {
+    const element = region.current;
+    if (!element) return;
+    const wheelZoom = (event: WheelEvent) => {
+      if (stage !== 'network') return;
+      event.preventDefault();
+      setInteracted(true);
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? element.clientHeight : 1;
+      const delta = Math.max(-180, Math.min(180, event.deltaY * unit));
+      const next = rotation.current.zoomTarget * Math.exp(-delta * .00125);
+      rotation.current.zoomTarget = Math.max(.86, Math.min(1.16, next));
+      if (reducedMotion) {
+        rotation.current.zoom = rotation.current.zoomTarget;
+        requestInteractionFrame((frame) => (frame + 1) % 1000);
+      }
+    };
+    element.addEventListener('wheel', wheelZoom, { passive: false });
+    return () => element.removeEventListener('wheel', wheelZoom);
+  }, [reducedMotion, stage]);
 
   const selectNode = (id: NodeId) => {
     const node = portfolio.nodes.find((item) => item.id === id);
@@ -108,6 +129,7 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
     rotation.current.velocityX = reducedMotion ? 0 : dx * .0042 * Math.min(1, 24 / elapsed);
     rotation.current.velocityY = reducedMotion ? 0 : dy * .0034 * Math.min(1, 24 / elapsed);
     pointer.current = { id: event.pointerId, x: event.clientX, y: event.clientY, time: performance.now() };
+    if (reducedMotion) requestInteractionFrame((frame) => (frame + 1) % 1000);
   };
 
   const pointerUp = (event: PointerEvent<HTMLDivElement>) => {
@@ -131,7 +153,7 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
       {supported && !failed ? <WebGLBoundary fallback={fallback} onError={() => setFailed(true)}>
         <Canvas
           className="network-canvas"
-          camera={{ position: [0, 0, 3.25], fov: 42, near: .1, far: 20 }}
+          camera={{ position: [0, 0, 3.64], fov: 42, near: .1, far: 20 }}
           dpr={[1, 1.6]}
           frameloop={active && !reducedMotion && stage !== 'application' && stage !== 'disconnecting' ? 'always' : 'demand'}
           gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}

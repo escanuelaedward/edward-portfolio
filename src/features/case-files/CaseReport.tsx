@@ -7,23 +7,42 @@ import { EvidenceExhibit } from './EvidenceExhibit';
 export function CaseReport({ caseFile, onArchive, onSelect, titleRef, reducedMotion }: { caseFile: CaseFile; onArchive: () => void; onSelect: (caseFile: CaseFile) => void; titleRef: React.RefObject<HTMLHeadingElement | null>; reducedMotion: boolean }) {
   const [activeSection, setActiveSection] = useState(caseFile.sections[0].id);
   const reportRoot = useRef<HTMLDivElement>(null);
+  const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
   const caseIndex = caseFiles.findIndex((item) => item.id === caseFile.id);
   const previous = caseFiles[(caseIndex - 1 + caseFiles.length) % caseFiles.length];
   const next = caseFiles[(caseIndex + 1) % caseFiles.length];
 
   useEffect(() => {
     const root = document.querySelector('.application-shell');
-    const sections = reportRoot.current?.querySelectorAll<HTMLElement>('.case-report-section');
-    if (!root || !sections?.length) return;
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActiveSection((visible.target as HTMLElement).dataset.section ?? caseFile.sections[0].id);
-    }, { root, rootMargin: '-18% 0px -62% 0px', threshold: [0, .2, .6] });
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    if (!root) return;
+    let frame = 0;
+    const updateActiveSection = () => {
+      frame = 0;
+      const rootRect = root.getBoundingClientRect();
+      const readingLine = rootRect.top + Math.min(180, root.clientHeight * .22);
+      let current = caseFile.sections[0].id;
+      caseFile.sections.forEach((section) => {
+        const element = sectionRefs.current[section.id];
+        if (element && element.getBoundingClientRect().top <= readingLine) current = section.id;
+      });
+      setActiveSection(current);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(updateActiveSection); };
+    root.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    updateActiveSection();
+    return () => { root.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); cancelAnimationFrame(frame); };
   }, [caseFile]);
 
-  const goToSection = (sectionId: string) => document.getElementById(`${caseFile.slug}-${sectionId}`)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  const goToSection = (sectionId: string) => {
+    const root = document.querySelector<HTMLElement>('.application-shell');
+    const section = sectionRefs.current[sectionId];
+    if (!root || !section) return;
+    const offset = (root.querySelector<HTMLElement>('.application-session-header')?.offsetHeight ?? 56) + 16;
+    const top = root.scrollTop + section.getBoundingClientRect().top - root.getBoundingClientRect().top - offset;
+    setActiveSection(sectionId);
+    root.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' });
+  };
 
   return <div className="case-report-layout" ref={reportRoot}>
     <aside className="case-rail" aria-label="Case and report navigation">
@@ -42,7 +61,7 @@ export function CaseReport({ caseFile, onArchive, onSelect, titleRef, reducedMot
         <h1 id="application-title" ref={titleRef}>{caseFile.title}</h1>
         <dl>{caseFile.metadata.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
       </header>
-      {caseFile.sections.map((section) => <section className="case-report-section" id={`${caseFile.slug}-${section.id}`} data-section={section.id} key={section.id} aria-labelledby={`${caseFile.slug}-${section.id}-heading`}>
+      {caseFile.sections.map((section) => <section className="case-report-section" id={`${caseFile.slug}-${section.id}`} data-section={section.id} ref={(element) => { sectionRefs.current[section.id] = element; }} key={section.id} aria-labelledby={`${caseFile.slug}-${section.id}-heading`}>
         <span className="case-section-code">{caseFile.lab} // {section.id.toUpperCase()}</span>
         <h2 id={`${caseFile.slug}-${section.id}-heading`}>{section.heading}</h2>
         {section.paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
@@ -51,6 +70,7 @@ export function CaseReport({ caseFile, onArchive, onSelect, titleRef, reducedMot
         {section.sourceNote && <p className="source-limitation"><strong>SOURCE NOTE</strong>{section.sourceNote}</p>}
         {section.evidence && <div className="evidence-grid">{section.evidence.map((evidence, index) => <EvidenceExhibit evidence={evidence} eager={section.id !== 'evidence' && index === 0} key={evidence.id} />)}</div>}
       </section>)}
+      <div className="case-report-scroll-tail" aria-hidden="true" />
       <footer className="case-report-pagination">
         <button type="button" onClick={() => onSelect(previous)}><span>Previous record</span><strong>← {previous.lab}</strong></button>
         <button type="button" onClick={onArchive}><span>Return</span><strong>Case archive</strong></button>

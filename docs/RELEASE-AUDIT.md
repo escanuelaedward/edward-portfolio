@@ -80,7 +80,7 @@ Evidence images remain lazy-loaded where appropriate. Public assets total approx
 
 The public/dist audit found no source documents, source maps, local filesystem paths, phone number, street address, student or transcript identifiers, private email, citizenship/employment-authorization data, private repository URLs, ProsperAI data, job-bot data, credentials, or automation logs. Runtime Case File data no longer contains unused private source-document paths. Provenance remains repository-only.
 
-The resume stays unavailable pending a separate privacy-reviewed public artifact. No phone number is published. Academic, employment, project authorship, controlled-lab, capability-boundary, and student-identity claims remain aligned with their Phase 5-10 provenance documents.
+The release includes a newly authored sanitized public resume PDF derived from the current technical resume and the audited centralized records. The original resume remains private and unchanged. No phone number is published. Academic, employment, project authorship, controlled-lab, capability-boundary, and student-identity claims remain aligned with their Phase 5-10 provenance documents.
 
 The favicon is an original SVG `E_` system mark. Static metadata includes title, description, theme color, Open Graph, and Twitter summary fields. A canonical URL and social preview image remain unset until an approved production domain and asset exist.
 
@@ -94,10 +94,33 @@ Hash routing requires no server-side route rewriting. A static host must serve t
 - The upstream `THREE.Clock` deprecation warning remains in the console until React Three Fiber adopts the newer timer API or dependency compatibility is otherwise confirmed.
 - WebGL quality and timing should receive a final subjective check on Edward's target Windows/browser/GPU combinations.
 - Original evidence screenshots prioritize source legibility over aggressive compression.
-- A privacy-reviewed public resume is required before enabling resume download.
+- Future resume revisions must repeat the documented source and privacy audit before replacing the current public artifact.
 - Deployment needs an approved host, domain/canonical URL, HTTPS, and a final deployed smoke test.
 - Analytics, a contact backend, ProsperAI, job-bot, and private sources are intentionally excluded.
 
 ## Approval checklist
 
 Before deployment Edward should personally inspect the reticle at multiple globe angles, WHOAMI/globe balance, boot and repeated breach pacing, evidence screenshot readability, the Education recognition effect, recruitment usability on a phone, and the final production build on at least one integrated-GPU laptop.
+
+## Final UX follow-up — August 16, 2026
+
+- Application scrolling now uses a shared header-height variable, `scroll-padding-top`, and low-specificity target `scroll-margin-top`. LAB01 Original Evidence and Experience marker navigation were measured clear of the sticky session header on desktop; the mobile header supplies its own shared offset.
+- Globe wheel input now updates a bounded zoom target (`0.86–1.16`) and the scene damps toward it instead of applying raw deltas. Wheel deltas are normalized and capped, page scroll is prevented only while the pointer is intentionally over the globe, and reduced-motion demand rendering receives explicit interaction frames.
+- Projected reticle alignment remains exact at DPR 1 and 1.5 after zoom changes. The approved SVG architecture was retained.
+- Experience continues to use native scrolling. Its marker observer window, record spacing, rail rhythm, and active treatment were refined without trapping wheel, keyboard, touch, or scrollbar input.
+- Evidence exhibits give the original image more visual weight and separate caption from quieter provenance metadata. No evidence asset or caption changed.
+- Project names use balanced wrapping and switch to a one-column directory earlier at intermediate widths. Decorative diagrams now say `WORKFLOW // CONCEPT MODEL`.
+- Academic timeline rows are modestly closer while remaining 96px tall on mobile. Identity’s Person-section gap is smaller, and recruitment telemetry now uses public-facing channel language.
+- The recruitment interface publishes a one-page, 88,016-byte sanitized PDF resume with explicit view and download actions. Its SHA-256 is `942D2AAB50DA0E6AA2817E4A1710C22D734B3AD2C523E717FC37CA6EC79AFF2C`.
+
+Final production sizes for the affected assets:
+
+| Asset | Minified | Gzip |
+| --- | ---: | ---: |
+| Main CSS | 97.78 kB | 18.11 kB |
+| Main application JS | 214.52 kB | 67.62 kB |
+| Identity | 7.76 kB | 2.72 kB |
+| Experience | 6.49 kB | 2.38 kB |
+| NetworkGlobe | 899.02 kB | 240.07 kB |
+
+Compared with the preceding release candidate, the globe added approximately 0.60 kB minified / 0.21 kB gzip for bounded damping, a scoped non-passive wheel listener, and reduced-motion invalidation. No production dependency was added. The accepted lazy-chunk advisory and upstream `THREE.Clock` warning remain unchanged in character.
