@@ -55,7 +55,7 @@ All core facts and navigation use semantic HTML outside the future canvas. Keybo
 - `features/case-files/` supplies the archive, report reader, lightweight concept diagrams, and evidence dialog. The module is lazy-loaded only for `CASE_FILES.NODE`, leaving the other application placeholders unchanged.
 - Detail hashes extend the Phase 4 strategy (`#app/case-files/lab04`). Browser Back returns a retrieved report to the archive, Forward restores it, and direct detail entry mounts the report without boot or breach replay.
 - Original DOCX files are retained under `content/sources/case-files/`. Their unmodified embedded raster assets are served from `public/evidence/`; provenance, SHA-256 hashes, and source limitations are recorded in `CASE-FILE-SOURCES.md`.
-- Report section tracking uses `IntersectionObserver`; evidence images use native lazy loading. No report animation library, additional canvas, or runtime document parser was added.
+- Report section tracking uses reading-position geometry. Programmatic section targets are re-aligned with `ResizeObserver` while native-lazy evidence changes the report height, then released as soon as the reader supplies manual scroll input. No report animation library, additional canvas, or runtime document parser was added.
 
 ## Phase 6 repository uplink
 
@@ -69,7 +69,7 @@ All core facts and navigation use semantic HTML outside the future canvas. Keybo
 
 - `data/employment.ts` is the centralized typed source of four verified employment records. Original comparison resumes remain private build-time provenance under `content/sources/experience/`; none are served publicly.
 - `features/experience/ExperienceApplication.tsx` owns a short local axis state (`horizontal → scanning → folding → vertical`). Completion is stored in session storage so returning to Experience or refreshing it does not replay the transformation.
-- The final application uses ordinary vertical scrolling. A sticky semantic marker rail calls native `scrollIntoView`, while `IntersectionObserver` updates the active employer without scroll-jacking or a timeline dependency.
+- The final application keeps ordinary content scrolling beside a transform-only, physics-damped employment selector. Wheel, pointer, touch, click, and keyboard input update one fractional reel position; native content scrolling synchronizes selection without trapping the page at reel boundaries.
 - Boundary-year overlap remains visible because ranges are not converted into artificial non-overlapping months. Decorative workflow signals are CSS-only and explicitly labelled as concept models.
 - The Phase 6 application-handoff API now accepts an optional detail segment, allowing the career-direction marker to open the Case Files or Projects base application without returning to the globe.
 
@@ -79,7 +79,7 @@ All core facts and navigation use semantic HTML outside the future canvas. Keybo
 - `features/education/` provides two complementary semantic views: a curated HTML/CSS course network and a complete chronological record using native table semantics with a mobile card presentation. No graph, transcript-parser, or animation runtime ships to visitors.
 - Course detail hashes (`#app/education/course/cybr2050-f25`) preserve Back/Forward and application-handoff origin. Closing a detail restores focus to its course control where practical.
 - A 760ms local identity/linking state settles the network on first session entry. Session storage suppresses replay; reduced motion begins ready.
-- Fall 2025 Dean’s List is an accessible CSS trophy/dialog with focus trapping, Escape closure, restoration, and a one-time short DOM/CSS confetti burst. Gold remains isolated to recognition UI.
+- Fall 2025 Dean’s List is an accessible dialog with a coherent inline SVG trophy, focus trapping, Escape closure, restoration, and a one-time short DOM/CSS confetti burst. Gold remains isolated to recognition UI.
 
 ## Phase 9 evidence matrix
 

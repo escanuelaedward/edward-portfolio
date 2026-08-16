@@ -30,6 +30,6 @@ npm run build
 npm run preview
 ```
 
-See `docs/ARCHITECTURE.md` for system design, `docs/RELEASE-AUDIT.md` for release findings, and the application-specific `docs/*-SOURCES.md` files for claim provenance.
+See `docs/ARCHITECTURE.md` for system design, `docs/RELEASE-AUDIT.md` for the Phase 11 audit, `docs/PRODUCTION-READINESS.md` for deployment prerequisites, and the application-specific `docs/*-SOURCES.md` files for claim provenance.
 
 Deployment, domain configuration, and analytics remain intentionally out of scope pending approval. The recruitment interface includes a sanitized, source-audited public resume PDF; original resume documents remain private provenance.

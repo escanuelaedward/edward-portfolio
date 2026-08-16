@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { caseFiles } from '../../data/case-files';
 import type { CaseFile } from '../../lib/case-file-types';
 import { ConceptDiagram } from './ConceptDiagram';
@@ -8,6 +8,7 @@ export function CaseReport({ caseFile, onArchive, onSelect, titleRef, reducedMot
   const [activeSection, setActiveSection] = useState(caseFile.sections[0].id);
   const reportRoot = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
+  const navigationTarget = useRef<string | null>(null);
   const caseIndex = caseFiles.findIndex((item) => item.id === caseFile.id);
   const previous = caseFiles[(caseIndex - 1 + caseFiles.length) % caseFiles.length];
   const next = caseFiles[(caseIndex + 1) % caseFiles.length];
@@ -34,14 +35,38 @@ export function CaseReport({ caseFile, onArchive, onSelect, titleRef, reducedMot
     return () => { root.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); cancelAnimationFrame(frame); };
   }, [caseFile]);
 
-  const goToSection = (sectionId: string) => {
+  const alignSection = useCallback((sectionId: string, behavior: ScrollBehavior) => {
     const root = document.querySelector<HTMLElement>('.application-shell');
     const section = sectionRefs.current[sectionId];
     if (!root || !section) return;
     const offset = (root.querySelector<HTMLElement>('.application-session-header')?.offsetHeight ?? 56) + 16;
     const top = root.scrollTop + section.getBoundingClientRect().top - root.getBoundingClientRect().top - offset;
+    root.scrollTo({ top, behavior });
+  }, []);
+
+  useEffect(() => {
+    const root = document.querySelector<HTMLElement>('.application-shell');
+    const report = reportRoot.current;
+    if (!root || !report || typeof ResizeObserver === 'undefined') return;
+    let frame = 0;
+    const observer = new ResizeObserver(() => {
+      if (!navigationTarget.current || frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; if (navigationTarget.current) alignSection(navigationTarget.current, 'auto'); });
+    });
+    const release = () => { navigationTarget.current = null; };
+    const releaseKeys = (event: KeyboardEvent) => { if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) release(); };
+    observer.observe(report);
+    root.addEventListener('wheel', release, { passive: true });
+    root.addEventListener('touchstart', release, { passive: true });
+    root.addEventListener('pointerdown', release, { passive: true });
+    root.addEventListener('keydown', releaseKeys);
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); root.removeEventListener('wheel', release); root.removeEventListener('touchstart', release); root.removeEventListener('pointerdown', release); root.removeEventListener('keydown', releaseKeys); };
+  }, [alignSection, caseFile]);
+
+  const goToSection = (sectionId: string) => {
+    navigationTarget.current = sectionId;
     setActiveSection(sectionId);
-    root.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' });
+    alignSection(sectionId, reducedMotion ? 'auto' : 'smooth');
   };
 
   return <div className="case-report-layout" ref={reportRoot}>
