@@ -1,10 +1,12 @@
 import { Canvas } from '@react-three/fiber';
-import { Component, useEffect, useRef, useState, type ErrorInfo, type FocusEvent, type PointerEvent, type ReactNode } from 'react';
+import { Component, useCallback, useEffect, useRef, useState, type ErrorInfo, type FocusEvent, type PointerEvent, type ReactNode } from 'react';
 import type { NodeId } from '../../lib/portfolio-types';
 import { portfolio } from '../../data/portfolio';
 import { NetworkScene, type RotationController } from './NetworkScene';
 import { usePortfolioSystem } from '../system/PortfolioSystem';
 import { AmbientGlitchTelemetry } from './AmbientGlitchTelemetry';
+import { GlobeSingularityOverlay } from './GlobeSingularityOverlay';
+import { useGlobeSingularity } from './useGlobeSingularity';
 
 interface NetworkGlobeProps {
   reducedMotion: boolean;
@@ -59,7 +61,7 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
   const nodeElements = useRef<Partial<Record<NodeId, HTMLButtonElement>>>({});
   const targetElement = useRef<HTMLDivElement>(null);
   const rotation = useRef<RotationController>({ deltaX: 0, deltaY: 0, velocityX: 0, velocityY: 0, dragging: false, zoom: 1, zoomTarget: 1 });
-  const pointer = useRef({ id: -1, x: 0, y: 0, time: 0 });
+  const pointer = useRef({ id: -1, x: 0, y: 0, time: 0, startX: 0, startY: 0, startedAt: 0 });
   const [supported] = useState(hasWebGL);
   const [active, setActive] = useState(true);
   const [hovered, setHovered] = useState<NodeId | null>(null);
@@ -67,6 +69,15 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
   const [, requestInteractionFrame] = useState(0);
   const [ambient, setAmbient] = useState('NETWORK STATUS  ·  STABLE');
   const [failed, setFailed] = useState(!supported);
+  const resetGlobe = useCallback(() => {
+    rotation.current = { deltaX: 0, deltaY: 0, velocityX: 0, velocityY: 0, dragging: false, zoom: 1, zoomTarget: 1 };
+    pointer.current.id = -1;
+    setHovered(null);
+    setInteracted(false);
+    setAmbient('NETWORK STATUS  ·  STABLE');
+    requestInteractionFrame((frame) => (frame + 1) % 1000);
+  }, []);
+  const singularity = useGlobeSingularity({ disabled: reducedMotion || failed || !supported || stage !== 'network', onReset: resetGlobe });
 
   useEffect(() => {
     const element = region.current;
@@ -85,7 +96,7 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
     const element = region.current;
     if (!element) return;
     const wheelZoom = (event: WheelEvent) => {
-      if (stage !== 'network') return;
+      if (stage !== 'network' || singularity.inputLocked) return;
       event.preventDefault();
       setInteracted(true);
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? element.clientHeight : 1;
@@ -99,9 +110,10 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
     };
     element.addEventListener('wheel', wheelZoom, { passive: false });
     return () => element.removeEventListener('wheel', wheelZoom);
-  }, [reducedMotion, stage]);
+  }, [reducedMotion, singularity.inputLocked, stage]);
 
   const selectNode = (id: NodeId) => {
+    if (singularity.inputLocked) return;
     const node = portfolio.nodes.find((item) => item.id === id);
     setInteracted(true);
     setAmbient(`TARGET ${node?.systemLabel ?? id.toUpperCase()}  ·  SESSION REQUESTED`);
@@ -109,10 +121,11 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
   };
 
   const pointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (stage !== 'network') return;
+    if (stage !== 'network' || singularity.inputLocked) return;
     if ((event.target as HTMLElement).closest('button')) return;
     setInteracted(true);
-    pointer.current = { id: event.pointerId, x: event.clientX, y: event.clientY, time: performance.now() };
+    const now = performance.now();
+    pointer.current = { id: event.pointerId, x: event.clientX, y: event.clientY, time: now, startX: event.clientX, startY: event.clientY, startedAt: now };
     rotation.current.dragging = true;
     try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* Synthetic events and older touch engines may not expose capture. */ }
   };
@@ -129,12 +142,24 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
     rotation.current.deltaY += dy;
     rotation.current.velocityX = reducedMotion ? 0 : dx * .0042 * Math.min(1, 24 / elapsed);
     rotation.current.velocityY = reducedMotion ? 0 : dy * .0034 * Math.min(1, 24 / elapsed);
-    pointer.current = { id: event.pointerId, x: event.clientX, y: event.clientY, time: performance.now() };
+    pointer.current.x = event.clientX;
+    pointer.current.y = event.clientY;
+    pointer.current.time = performance.now();
     if (reducedMotion) requestInteractionFrame((frame) => (frame + 1) % 1000);
   };
 
   const pointerUp = (event: PointerEvent<HTMLDivElement>) => {
     if (pointer.current.id !== event.pointerId) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    singularity.registerRelease({
+      travelX: event.clientX - pointer.current.startX,
+      travelY: event.clientY - pointer.current.startY,
+      duration: performance.now() - pointer.current.startedAt,
+      velocityX: rotation.current.velocityX,
+      velocityY: rotation.current.velocityY,
+      centerX: rect.left + rect.width / 2,
+      centerY: rect.top + rect.height / 2,
+    });
     pointer.current.id = -1;
     rotation.current.dragging = false;
     if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
@@ -147,7 +172,7 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
       <h2 id="network-title">Interactive portfolio network globe</h2>
       <p id="network-instructions">Drag or swipe to rotate the network globe. Select a portfolio node to probe its pending application endpoint. Keyboard users can use the portfolio node controls following the visualization.</p>
     </div>
-    <div className={`globe-region stage-${stage} ${hovered ? 'is-locked' : ''} ${activeNodeId ? 'has-selection' : ''}`} ref={region} onPointerDownCapture={(event) => { if (!(event.target as HTMLElement).closest('button')) setInteracted(true); }} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerUp}>
+    <div className={`globe-region stage-${stage} singularity-${singularity.phase} ${hovered ? 'is-locked' : ''} ${activeNodeId ? 'has-selection' : ''}`} ref={region} onPointerDownCapture={(event) => { if (!(event.target as HTMLElement).closest('button') && !singularity.inputLocked) setInteracted(true); }} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerUp}>
       {!interacted && <p className="globe-hint" aria-hidden="true"><span>DRAG // ROTATE</span><span>SELECT // BREACH</span></p>}
       <div className="network-pointer" aria-hidden="true" />
       <div className="globe-diagnostics ambient-glitch-target" data-ambient-glitch="diagnostic" aria-hidden="true"><span>NET // ONLINE</span><span>NODES // 06</span><span>SIM_TRAFFIC // {reducedMotion ? 'PAUSED' : 'ACTIVE'}</span><AmbientGlitchTelemetry /></div>
@@ -161,7 +186,7 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
           fallback={fallback}
           onCreated={({ gl }) => { gl.setClearColor(0x000000, 0); onReady(); }}
         >
-          <NetworkScene reducedMotion={reducedMotion} active={active} rotation={rotation} nodeElements={nodeElements} targetElement={targetElement} hoveredNodeId={hovered} onRoute={setAmbient} stage={stage} activeNodeId={activeNodeId} />
+          <NetworkScene reducedMotion={reducedMotion} active={active} rotation={rotation} nodeElements={nodeElements} targetElement={targetElement} hoveredNodeId={hovered} onRoute={setAmbient} stage={stage} activeNodeId={activeNodeId} singularityPhase={singularity.phase} singularityDirection={singularity.direction} />
         </Canvas>
         <div className="globe-node-layer">
           {portfolio.nodes.map((node) => <button
@@ -183,6 +208,7 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
       </div>
       <p className="ambient-event" aria-live="polite">{ambient}</p>
     </div>
+    <GlobeSingularityOverlay phase={singularity.phase} center={singularity.center} />
     <NodeIndex onSelect={selectNode} />
   </section>;
 }

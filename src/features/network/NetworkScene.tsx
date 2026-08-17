@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { createArc, createBandGeometry, createNetworkPoints, globeNodes } from './network-geometry';
 import type { NodeId } from '../../lib/portfolio-types';
 import type { SystemStage } from '../system/PortfolioSystem';
+import type { SingularityPhase } from './useGlobeSingularity';
 
 export interface RotationController {
   deltaX: number;
@@ -25,6 +26,8 @@ interface NetworkSceneProps {
   onRoute: (label: string) => void;
   stage: SystemStage;
   activeNodeId: NodeId | null;
+  singularityPhase: SingularityPhase;
+  singularityDirection: 1 | -1;
 }
 
 const bandVertexShader = `
@@ -95,7 +98,7 @@ function routeVector([latitude, longitude]: readonly number[]) {
   return new THREE.Vector3(Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon));
 }
 
-export function NetworkScene({ reducedMotion, active, rotation, nodeElements, targetElement, hoveredNodeId, onRoute, stage, activeNodeId }: NetworkSceneProps) {
+export function NetworkScene({ reducedMotion, active, rotation, nodeElements, targetElement, hoveredNodeId, onRoute, stage, activeNodeId, singularityPhase, singularityDirection }: NetworkSceneProps) {
   const group = useRef<THREE.Group>(null);
   const packet = useRef<THREE.Mesh>(null);
   const routeGroups = useRef<THREE.Group[]>([]);
@@ -107,6 +110,7 @@ export function NetworkScene({ reducedMotion, active, rotation, nodeElements, ta
   const elapsed = useRef(0);
   const routeIndex = useRef(0);
   const routeStarted = useRef(0);
+  const singularityStarted = useRef(0);
   const arcData = useMemo(() => routes.map((route) => route.points.slice(0, -1).map((point, index) => createArc(routeVector(point), routeVector(route.points[index + 1])))), []);
   const convergence = useMemo(() => {
     const target = globeNodes.find((node) => node.id === activeNodeId)?.position;
@@ -121,6 +125,8 @@ export function NetworkScene({ reducedMotion, active, rotation, nodeElements, ta
     convergence.forEach(({ geometry }) => geometry.dispose());
   }, [arcData, bands, convergence, points]);
 
+  useEffect(() => { singularityStarted.current = elapsed.current; }, [singularityPhase]);
+
   useFrame((state, delta) => {
     if (!group.current || !active) return;
     const control = rotation.current;
@@ -132,8 +138,23 @@ export function NetworkScene({ reducedMotion, active, rotation, nodeElements, ta
     camera.position.z = reducedMotion ? desiredCameraDistance : THREE.MathUtils.damp(camera.position.z, desiredCameraDistance, 9, frameDelta);
 
     const transitioning = stage !== 'network';
+    const singularityActive = singularityPhase !== 'idle' && singularityPhase !== 'reset';
+    const singularityElapsed = elapsed.current - singularityStarted.current;
     const targetNode = globeNodes.find((node) => node.id === activeNodeId);
-    if (transitioning) {
+    if (singularityActive) {
+      control.deltaX = 0;
+      control.deltaY = 0;
+      control.dragging = false;
+      const speed = singularityPhase === 'unstable'
+        ? 7 + Math.min(5, singularityElapsed * 7)
+        : singularityPhase === 'runaway'
+          ? 12 + Math.min(24, singularityElapsed * 22)
+          : singularityPhase === 'collapse'
+            ? Math.max(5, 30 - singularityElapsed * 24)
+            : 0;
+      group.current.rotation.y += singularityDirection * speed * frameDelta;
+      group.current.rotation.x += Math.sin(elapsed.current * 17) * frameDelta * (singularityPhase === 'runaway' ? .22 : .07);
+    } else if (transitioning) {
       control.deltaX = 0;
       control.deltaY = 0;
       control.velocityX *= .72;
@@ -155,17 +176,19 @@ export function NetworkScene({ reducedMotion, active, rotation, nodeElements, ta
     }
 
     const enteringScale = stage === 'entering' || stage === 'application' || stage === 'disconnecting' ? 5.4 : stage === 'breaching' ? 1.12 : 1;
-    const desiredScale = stage === 'returning' || stage === 'network' ? 1 : enteringScale;
-    group.current.scale.lerp(new THREE.Vector3(desiredScale, desiredScale, desiredScale), reducedMotion ? .45 : stage === 'entering' ? .075 : .12);
+    const normalScale = stage === 'returning' || stage === 'network' ? 1 : enteringScale;
+    const desiredScale = singularityPhase === 'collapse' ? .025 : singularityPhase === 'singularity' || singularityPhase === 'consume' || singularityPhase === 'blackout' ? .012 : normalScale;
+    const scaleResponse = singularityPhase === 'collapse' ? .095 : singularityActive ? .16 : reducedMotion ? .45 : stage === 'entering' ? .075 : .12;
+    group.current.scale.lerp(new THREE.Vector3(desiredScale, desiredScale, desiredScale), scaleResponse);
 
     if (bandMaterial.current) {
       bandMaterial.current.uniforms.uAssembly.value = reducedMotion ? 1 : Math.min(1, elapsed.current / .78);
-      bandMaterial.current.uniforms.uSystemIntensity.value = stage === 'targeting' || stage === 'breaching' ? .7 : 1;
+      bandMaterial.current.uniforms.uSystemIntensity.value = singularityPhase === 'runaway' ? 1.75 : singularityPhase === 'collapse' ? 2.2 : singularityActive ? 1.25 : stage === 'targeting' || stage === 'breaching' ? .7 : 1;
     }
     if (pointMaterial.current) {
       pointMaterial.current.uniforms.uTime.value = state.clock.elapsedTime;
       pointMaterial.current.uniforms.uMotion.value = reducedMotion ? 0 : 1;
-      pointMaterial.current.uniforms.uSystemIntensity.value = transitioning ? .22 : 1;
+      pointMaterial.current.uniforms.uSystemIntensity.value = singularityPhase === 'runaway' ? 1.8 : singularityPhase === 'collapse' ? 2.4 : singularityActive ? .12 : transitioning ? .22 : 1;
     }
 
     group.current.updateMatrixWorld();
@@ -181,7 +204,7 @@ export function NetworkScene({ reducedMotion, active, rotation, nodeElements, ta
       element.style.setProperty('--node-y', `${(-projected.y * .5 + .5) * size.height}px`);
       element.style.setProperty('--node-depth', `${Math.max(.06, edge)}`);
       element.style.setProperty('--node-label-depth', `${labelVisibility}`);
-      element.style.pointerEvents = facing > -.02 ? 'auto' : 'none';
+      element.style.pointerEvents = !singularityActive && facing > -.02 ? 'auto' : 'none';
       element.tabIndex = -1;
       if (node.id === hoveredNodeId && targetElement.current) {
         targetElement.current.style.setProperty('--target-x', `${(projected.x * .5 + .5) * size.width}px`);
