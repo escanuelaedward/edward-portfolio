@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { publicIdentity } from '../../data/public-identity';
 import { portfolio } from '../../data/portfolio';
-import { employmentRecords } from '../../data/employment';
+import { employmentRangeLabel } from '../../data/employment';
 import type { NodeId } from '../../lib/portfolio-types';
 import { usePortfolioSystem } from '../system/PortfolioSystem';
 import { ContactChannel } from './ContactChannel';
@@ -21,7 +21,7 @@ export default function IdentityApplication(){
  useEffect(()=>{const change=()=>{const next=recruitmentHash();setRecruitment(next);window.requestAnimationFrame(()=>next?recruitmentRef.current?.focus({preventScroll:true}):titleRef.current?.focus({preventScroll:true}));};window.addEventListener('popstate',change);return()=>window.removeEventListener('popstate',change);},[]);
  const openRecruitment=()=>{if(!recruitment){const depth=(Number(window.history.state?.portfolioDepth)||0)+1;window.history.pushState({...window.history.state,portfolioNode:'identity',identityRecruitment:true,portfolioDepth:depth},'','#app/identity/recruitment');setRecruitment(true);}window.requestAnimationFrame(()=>{recruitmentRef.current?.focus({preventScroll:true});recruitmentRef.current?.scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:'start'});});};
  const handoff=(node:NodeId,label:string)=>requestApplicationHandoff(node,undefined,`Opening ${label}`);
- const years=`${Math.min(...employmentRecords.map((item)=>item.startYear))} → ${employmentRecords.some((item)=>item.current)?'PRESENT':Math.max(...employmentRecords.map((item)=>item.endYear??item.startYear))}`;
+ const years=employmentRangeLabel;
  const snapshots=[{node:'capabilities' as const,label:'Capabilities',value:`${signal('capabilities').recordCount} VERIFIED RECORDS`},{node:'projects' as const,label:'Projects',value:`${String(signal('projects').recordCount).padStart(2,'0')} SOURCE RECORDS`},{node:'case-files' as const,label:'Case Files',value:`${String(signal('case-files').recordCount).padStart(2,'0')} COURSEWORK DOSSIERS`},{node:'education' as const,label:'Education',value:'B.S. CYBERSECURITY // IN PROGRESS'},{node:'experience' as const,label:'Experience',value:years}];
  return <div className={`identity-application identity-${phase}`}>
   <header className="identity-header"><div><span className="eyebrow">IDENTITY.NODE // PERSONAL SIGNAL</span><h1 id="application-title" tabIndex={-1} ref={titleRef}><span>Edward</span><span>Escanuela</span></h1><p>{publicIdentity.role} // {publicIdentity.region}</p></div><IdentityArtifact/></header>

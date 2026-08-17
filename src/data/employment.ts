@@ -2,7 +2,7 @@ import type { EmploymentRecord } from '../lib/employment-types';
 
 export const employmentRecords: readonly EmploymentRecord[] = [
   {
-    id: 'crocs', employer: 'Crocs', role: 'Sales Associate', startYear: 2025, endYear: null, current: true, dateLabel: '2025 — Present', location: null, context: 'Customer-facing retail',
+    id: 'crocs', employer: 'Crocs', role: 'Sales Associate', startYear: 2025, endYear: 2026, current: false, dateLabel: '2025 — March 2026', location: null, context: 'Customer-facing retail',
     summary: 'Welcomes and engages customers, recommends products around customer needs, explains promotions, and supports an organized sales floor.',
     responsibilities: ['Recommend products based on customer needs.', 'Explain promotions and appropriate additional products.', 'Maintain sales-floor organization and assist with stocking and merchandise presentation.'],
     capabilities: ['Customer Service', 'Sales', 'Product Communication', 'Upselling', 'Store Operations'], interaction: 'retail', sourceIds: ['sales-2026', 'technical-2026'],
@@ -27,4 +27,4 @@ export const employmentRecords: readonly EmploymentRecord[] = [
   },
 ];
 
-export const employmentYears = [2026, 2025, 2024, 2023, 2022, 2021] as const;
+export const employmentRangeLabel = `${Math.min(...employmentRecords.map((record) => record.startYear))} → ${employmentRecords.some((record) => record.current) ? 'PRESENT' : Math.max(...employmentRecords.map((record) => record.endYear ?? record.startYear))}`;

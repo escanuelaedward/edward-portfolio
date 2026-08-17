@@ -83,13 +83,14 @@ export function WhoamiTerminal({ reducedMotion, networkReady }: WhoamiTerminalPr
 
   return (
     <div className="terminal-perspective" ref={panelRef} onPointerMove={handlePointerMove} onPointerLeave={() => drag.current.pointerId < 0 && setTransform(0, 0)}>
-      <SystemPanel label="Interactive WHOAMI terminal" className="whoami">
+      <div data-ambient-glitch="terminal">
+      <SystemPanel label="Interactive WHOAMI terminal" className="whoami ambient-glitch-target">
         <button className="terminal-grip" type="button" aria-label="Gently move terminal; use arrow keys or drag" onPointerDown={startDrag} onPointerMove={dragPanel} onPointerUp={releasePanel} onPointerCancel={releasePanel} onKeyDown={nudgePanel} onKeyUp={() => setTransform(0, 0)} onBlur={() => setTransform(0, 0)}>
           <span aria-hidden="true">SYS_PANEL // WHOAMI</span><span aria-hidden="true">⠿</span>
         </button>
         <div className="terminal-identity">
           <p className="prompt" aria-hidden="true">&gt; whoami</p>
-          <h1 id="page-title"><span>Edward</span><span>Escanuela</span></h1>
+          <h1 id="page-title" className="ambient-glitch-target" data-ambient-glitch="name"><span data-glitch-text="Edward">Edward</span><span data-glitch-text="Escanuela">Escanuela</span></h1>
           <p className="role">{portfolio.profile.role}</p>
           <dl>
             <div><dt>Institution</dt><dd>{portfolio.profile.institution}</dd></div>
@@ -107,6 +108,7 @@ export function WhoamiTerminal({ reducedMotion, networkReady }: WhoamiTerminalPr
         </form>
         <p className="status"><span aria-hidden="true" /> Status: online</p>
       </SystemPanel>
+      </div>
     </div>
   );
 }

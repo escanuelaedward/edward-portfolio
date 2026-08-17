@@ -107,11 +107,11 @@ Before deployment Edward should personally inspect the reticle at multiple globe
 - Application scrolling now uses a shared header-height variable, `scroll-padding-top`, and low-specificity target `scroll-margin-top`. LAB01 Original Evidence and Experience marker navigation were measured clear of the sticky session header on desktop; the mobile header supplies its own shared offset.
 - Globe wheel input now updates a bounded zoom target (`0.86–1.16`) and the scene damps toward it instead of applying raw deltas. Wheel deltas are normalized and capped, page scroll is prevented only while the pointer is intentionally over the globe, and reduced-motion demand rendering receives explicit interaction frames.
 - Projected reticle alignment remains exact at DPR 1 and 1.5 after zoom changes. The approved SVG architecture was retained.
-- Experience continues to use native scrolling. Its marker observer window, record spacing, rail rhythm, and active treatment were refined without trapping wheel, keyboard, touch, or scrollbar input.
+- Experience uses a non-interactive newest-to-oldest chronology with normal native scrolling. Record dates and source status establish progression without a selector, observer, wheel capture, or scroll synchronization.
 - Evidence exhibits give the original image more visual weight and separate caption from quieter provenance metadata. No evidence asset or caption changed.
 - Project names use balanced wrapping and switch to a one-column directory earlier at intermediate widths. Decorative diagrams now say `WORKFLOW // CONCEPT MODEL`.
 - Academic timeline rows are modestly closer while remaining 96px tall on mobile. Identity’s Person-section gap is smaller, and recruitment telemetry now uses public-facing channel language.
-- The recruitment interface publishes a one-page, 88,016-byte sanitized PDF resume with explicit view and download actions. Its SHA-256 is `942D2AAB50DA0E6AA2817E4A1710C22D734B3AD2C523E717FC37CA6EC79AFF2C`.
+- The recruitment interface publishes a one-page, 69,302-byte sanitized PDF resume with explicit view and download actions. Its SHA-256 is `550FA022DEA1D0EC16DC35528CAE423EB8C776E7AD6A9C73DA465C906FDA417E`.
 
 Final production sizes for the affected assets:
 

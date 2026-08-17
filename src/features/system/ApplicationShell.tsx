@@ -1,16 +1,19 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { usePortfolioSystem } from './PortfolioSystem';
+import { applicationModules } from './application-modules';
 
-const CaseFilesApplication = lazy(() => import('../case-files/CaseFilesApplication'));
-const ProjectsApplication = lazy(() => import('../projects/ProjectsApplication'));
-const ExperienceApplication = lazy(() => import('../experience/ExperienceApplication'));
-const EducationApplication = lazy(() => import('../education/EducationApplication'));
-const CapabilitiesApplication = lazy(() => import('../capabilities/CapabilitiesApplication'));
-const IdentityApplication = lazy(() => import('../identity/IdentityApplication'));
+const loadingLabels = {
+  'case-files': 'CASE_FILES.NODE // MOUNTING ARCHIVE...',
+  projects: 'PROJECTS.NODE // ESTABLISHING UPLINK...',
+  experience: 'EXPERIENCE.NODE // LOADING EMPLOYMENT SIGNAL...',
+  education: 'EDUCATION.NODE // RESOLVING DEGREE PATH...',
+  capabilities: 'CAPABILITIES.NODE // VERIFYING SOURCES...',
+  identity: 'IDENTITY.NODE // RESOLVING PUBLIC SIGNAL...',
+} as const;
 
 export function ApplicationShell() {
   const { stage, activeNode, applicationFocusRef, requestDisconnect } = usePortfolioSystem();
-  const visible = activeNode && ['entering', 'application', 'disconnecting'].includes(stage);
+  const visible = activeNode && ['targeting', 'breaching', 'entering', 'application', 'disconnecting'].includes(stage);
 
   useEffect(() => {
     if (stage !== 'application') return;
@@ -20,20 +23,15 @@ export function ApplicationShell() {
   }, [requestDisconnect, stage]);
 
   if (!visible || !activeNode) return null;
-  return <section className={`application-shell is-${stage}`} aria-labelledby="application-title" aria-hidden={stage !== 'application'}>
+  const Application = applicationModules[activeNode.id];
+  return <section className={`application-shell is-${stage}`} aria-labelledby="application-title" aria-hidden={stage !== 'application'} inert={stage !== 'application'}>
     <header className="application-session-header">
       <span>{activeNode.systemLabel}</span>
       <span>SESSION // {stage === 'disconnecting' ? 'CLOSING' : 'ACTIVE'}</span>
       <button type="button" onClick={requestDisconnect} disabled={stage !== 'application'}>← DISCONNECT</button>
     </header>
     <main className="application-placeholder" id="application-content" tabIndex={-1} ref={applicationFocusRef}>
-      {activeNode.id === 'case-files' ? <Suspense fallback={<div className="case-module-loading" role="status">CASE_FILES.NODE // MOUNTING ARCHIVE...</div>}><CaseFilesApplication /></Suspense> : activeNode.id === 'projects' ? <Suspense fallback={<div className="case-module-loading" role="status">PROJECTS.NODE // ESTABLISHING UPLINK...</div>}><ProjectsApplication /></Suspense> : activeNode.id === 'experience' ? <Suspense fallback={<div className="case-module-loading" role="status">EXPERIENCE.NODE // LOADING EMPLOYMENT SIGNAL...</div>}><ExperienceApplication /></Suspense> : activeNode.id === 'education' ? <Suspense fallback={<div className="case-module-loading" role="status">EDUCATION.NODE // RESOLVING DEGREE PATH...</div>}><EducationApplication /></Suspense> : activeNode.id === 'capabilities' ? <Suspense fallback={<div className="case-module-loading" role="status">CAPABILITIES.NODE // VERIFYING SOURCES...</div>}><CapabilitiesApplication /></Suspense> : activeNode.id === 'identity' ? <Suspense fallback={<div className="case-module-loading" role="status">IDENTITY.NODE // RESOLVING PUBLIC SIGNAL...</div>}><IdentityApplication /></Suspense> : <>
-        <span className="eyebrow">{activeNode.systemLabel} // APPLICATION LAYER</span>
-        <div className="application-state"><span>SESSION // ACTIVE</span><span>ACCESS // GRANTED</span></div>
-        <h1 id="application-title">{activeNode.heading}</h1>
-        <p>Application module unavailable.</p>
-        <span className="application-phase">RETURN TO NETWORK // DISCONNECT</span>
-      </>}
+      <Suspense fallback={<div className="case-module-loading" role="status">{loadingLabels[activeNode.id]}</div>}><Application /></Suspense>
     </main>
   </section>;
 }

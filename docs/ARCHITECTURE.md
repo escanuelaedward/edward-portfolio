@@ -25,6 +25,7 @@
 - The WHOAMI command router is a pure predefined-command mapping. It cannot execute shell or arbitrary code; unavailable destinations reveal the existing semantic placeholder records.
 - Navigation visibility responds to scroll direction while preserving ordinary anchor links and a mobile disclosure control.
 - Pointer perspective and tethered movement are progressive visual enhancements. Keyboard, touch, and reduced-motion operation do not depend on them.
+- `features/home/AmbientGlitch.tsx` currently owns one randomized 8–20 second home-only scheduler for visual review. It activates short CSS-only decorative layers on the name, WHOAMI frame, or network diagnostics and cancels itself during boot, terminal input, lifecycle transitions, applications/dialogs, document hiding, and reduced motion. The scheduler publishes its actual next timestamp to a tiny external subscription store; only the aria-hidden `GLT` diagnostic child rerenders on a 400ms countdown interval. Development builds encode hold reasons in that line (`T/A/X/V/R/M`); production collapses every hold to `GLT // --`.
 
 ## Phase 3 network visualization
 
@@ -68,8 +69,8 @@ All core facts and navigation use semantic HTML outside the future canvas. Keybo
 ## Phase 7 employment timeline
 
 - `data/employment.ts` is the centralized typed source of four verified employment records. Original comparison resumes remain private build-time provenance under `content/sources/experience/`; none are served publicly.
-- `features/experience/ExperienceApplication.tsx` owns a short local axis state (`horizontal → scanning → folding → vertical`). Completion is stored in session storage so returning to Experience or refreshing it does not replay the transformation.
-- The final application keeps ordinary content scrolling beside a transform-only, physics-damped employment selector. Wheel, pointer, touch, click, and keyboard input update one fractional reel position; native content scrolling synchronizes selection without trapping the page at reel boundaries.
+- `features/experience/ExperienceApplication.tsx` renders the four centralized employment records directly in verified newest-to-oldest order. Dates, roles, responsibilities, transferable capabilities, and provenance remain part of each semantic record.
+- Experience uses ordinary application-shell scrolling with a decorative chronology line. It has no selector state, scroll synchronization, wheel capture, pointer physics, `IntersectionObserver`, or animation-frame loop.
 - Boundary-year overlap remains visible because ranges are not converted into artificial non-overlapping months. Decorative workflow signals are CSS-only and explicitly labelled as concept models.
 - The Phase 6 application-handoff API now accepts an optional detail segment, allowing the career-direction marker to open the Case Files or Projects base application without returning to the globe.
 
@@ -79,7 +80,7 @@ All core facts and navigation use semantic HTML outside the future canvas. Keybo
 - `features/education/` provides two complementary semantic views: a curated HTML/CSS course network and a complete chronological record using native table semantics with a mobile card presentation. No graph, transcript-parser, or animation runtime ships to visitors.
 - Course detail hashes (`#app/education/course/cybr2050-f25`) preserve Back/Forward and application-handoff origin. Closing a detail restores focus to its course control where practical.
 - A 760ms local identity/linking state settles the network on first session entry. Session storage suppresses replay; reduced motion begins ready.
-- Fall 2025 Dean’s List is an accessible dialog with a coherent inline SVG trophy, focus trapping, Escape closure, restoration, and a one-time short DOM/CSS confetti burst. Gold remains isolated to recognition UI.
+- Fall 2025 Dean’s List is an accessible dialog with a stationary coherent inline SVG trophy, focus trapping, Escape closure, restoration, and a short cup-anchored DOM/CSS confetti burst that replays on each intentional activation. Gold remains isolated to recognition UI.
 
 ## Phase 9 evidence matrix
 
@@ -97,3 +98,5 @@ All core facts and navigation use semantic HTML outside the future canvas. Keybo
 - Hash parsing lives in `lib/system-routes.ts`, keeping non-component utilities out of the React provider module and preserving Fast Refresh boundaries.
 - Vite ignores private `content/sources/**` files during development watching. Production assets come only from `public/` and compiled runtime data; private provenance filenames were removed from bundled Case File records.
 - WebGL rendering changes to demand mode while an application is active or disconnecting. The globe retains state for return transitions without continuously rendering behind application content.
+- Destination application modules begin loading at access intent and mount inert behind the target/breach layers. The same cached import promise feeds React `lazy`, preserving per-application chunks while preventing a visible Suspense fallback during reveal.
+- The breach handoff uses one transform/opacity path: the viewport-sized globe wrapper no longer animates layout dimensions, the prepared application surface emerges beneath it during `entering`, and the shell continues from partial to full opacity without restarting an entrance keyframe.

@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { NodeId } from '../../lib/portfolio-types';
 import { parseNodeHash } from '../../lib/system-routes';
 import { portfolio } from '../../data/portfolio';
+import { preloadApplication } from './application-modules';
 
 export type SystemStage = 'network' | 'targeting' | 'breaching' | 'entering' | 'application' | 'disconnecting' | 'returning';
 export type AccessSource = 'globe' | 'keyboard' | 'fallback' | 'navbar' | 'terminal' | 'records' | 'history';
@@ -45,6 +46,7 @@ export function PortfolioSystemProvider({ reducedMotion, children }: PropsWithCh
 
   const openDirect = useCallback((nodeId: NodeId) => {
     clearTimers();
+    preloadApplication(nodeId);
     transitionLocked.current = true;
     pushedEntry.current = Boolean(window.history.state?.portfolioNetworkOrigin);
     setActiveNodeId(nodeId);
@@ -77,6 +79,7 @@ export function PortfolioSystemProvider({ reducedMotion, children }: PropsWithCh
     if (transitionLocked.current || stage !== 'network') return;
     const node = portfolio.nodes.find((item) => item.id === nodeId);
     if (!node) return;
+    preloadApplication(nodeId);
     transitionLocked.current = true;
     originFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setActiveNodeId(nodeId);
@@ -105,6 +108,7 @@ export function PortfolioSystemProvider({ reducedMotion, children }: PropsWithCh
   const requestApplicationHandoff = useCallback((nodeId: NodeId, detail: string | undefined, nextAnnouncement: string) => {
     if (stage !== 'application' || !activeNodeId || activeNodeId === nodeId) return;
     clearTimers();
+    preloadApplication(nodeId);
     transitionLocked.current = true;
     const depth = (Number(window.history.state?.portfolioDepth) || 0) + 1;
     window.history.pushState({ portfolioNode: nodeId, portfolioDepth: depth, portfolioNetworkOrigin: Boolean(window.history.state?.portfolioNetworkOrigin), applicationHandoff: true }, '', `#app/${nodeId}${detail ? `/${detail}` : ''}`);

@@ -34,7 +34,7 @@ function PortfolioExperience({ reducedMotion }: { reducedMotion: boolean }) {
     <div className={`site-shell system-${stage} ${initialized ? 'is-initialized' : ''}`} aria-hidden={!initialized || networkLocked} inert={networkLocked || undefined}>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <SiteHeader initialized={initialized} />
-      <HomeFoundation reducedMotion={reducedMotion} />
+      <HomeFoundation reducedMotion={reducedMotion} ambientGlitchEnabled={initialized && stage === 'network'} ambientGlitchHoldReason={stage === 'application' ? 'A' : 'X'} />
       <footer><span>EDWARDES­CANUELA.COM</span><span>INTERFACE // INITIALIZED</span></footer>
     </div>
     <BreachOverlay />

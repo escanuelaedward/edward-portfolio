@@ -11,7 +11,6 @@ import { RecognitionDialog } from './RecognitionDialog';
 type EducationPhase='identity'|'linking'|'ready';
 type EducationView='network'|'record';
 const educationSessionKey='edward-portfolio:education-initialized';
-const recognitionSessionKey='edward-portfolio:deans-list-viewed';
 const courseFromHash=()=>findCourse(window.location.hash.match(/^#app\/education\/course\/([^/]+)$/)?.[1]??null);
 
 export default function EducationApplication(){
@@ -21,7 +20,6 @@ export default function EducationApplication(){
   const[view,setView]=useState<EducationView>('network');
   const[selected,setSelected]=useState<CourseRecord|null>(()=>courseFromHash());
   const[recognition,setRecognition]=useState<AcademicRecognition|null>(null);
-  const[suppressCelebration,setSuppressCelebration]=useState(false);
   const titleRef=useRef<HTMLHeadingElement>(null);
   const detailTitleRef=useRef<HTMLHeadingElement>(null);
   const originCourseId=useRef<string|null>(null);
@@ -34,7 +32,7 @@ export default function EducationApplication(){
 
   const selectCourse=(item:CourseRecord,origin:HTMLButtonElement)=>{originCourseId.current=origin.dataset.courseId??item.id;if(selected?.id===item.id)return;const depth=(Number(window.history.state?.portfolioDepth)||0)+1;window.history.pushState({portfolioNode:'education',educationCourse:true,educationBaseEntry:true,portfolioDepth:depth,portfolioNetworkOrigin:Boolean(window.history.state?.portfolioNetworkOrigin)},'',`#app/education/course/${item.id}`);setSelected(item);};
   const closeCourse=()=>{restoreCourseFocus.current=true;if(window.history.state?.educationBaseEntry)window.history.back();else{window.history.replaceState({portfolioNode:'education',portfolioDepth:window.history.state?.portfolioDepth,portfolioNetworkOrigin:Boolean(window.history.state?.portfolioNetworkOrigin)},'','#app/education');setSelected(null);}};
-  const openRecognition=(item:AcademicRecognition)=>{const viewed=sessionStorage.getItem(recognitionSessionKey)==='true';setSuppressCelebration(viewed);sessionStorage.setItem(recognitionSessionKey,'true');setRecognition(item);};
+  const openRecognition=(item:AcademicRecognition)=>setRecognition(item);
   const closeRecognition=useCallback(()=>setRecognition(null),[]);
   const openProject=(slug:string)=>{sessionStorage.setItem(educationSessionKey,'true');requestApplicationHandoff('projects',slug,'Opening related project record');};
 
@@ -45,6 +43,6 @@ export default function EducationApplication(){
     {view==='network'?<div className="education-network-layout"><CourseNetwork activeId={selected?.id??null} onSelect={selectCourse}/>{selected&&<CourseDetail course={selected} titleRef={detailTitleRef} onClose={closeCourse} onProject={openProject}/>}</div>:<div className="education-record-layout"><AcademicRecord onSelect={selectCourse}/>{selected&&<CourseDetail course={selected} titleRef={detailTitleRef} onClose={closeCourse} onProject={openProject}/>}</div>}
     <AcademicTimeline onRecognition={openRecognition}/>
     <footer className="education-source-note"><span>ACADEMIC SOURCE // UNOFFICIAL TRANSCRIPT</span><p>Portfolio organizational areas are not official university concentrations. Private transcript identifiers are not published.</p></footer>
-    {recognition&&<RecognitionDialog recognition={academicRecognitions[0]} reducedMotion={reducedMotion||suppressCelebration} onClose={closeRecognition}/>} 
+    {recognition&&<RecognitionDialog recognition={academicRecognitions[0]} reducedMotion={reducedMotion} onClose={closeRecognition}/>}
   </div>;
 }

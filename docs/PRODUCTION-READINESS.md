@@ -40,7 +40,7 @@ Recommended hosting behavior:
 
 ## Privacy constraints
 
-The public build contains only the approved identity and contact information documented in `IDENTITY-SOURCES.md`. The sanitized public resume is `public/resume/edward-escanuela-resume.pdf` (88,016 bytes; SHA-256 `942D2AAB50DA0E6AA2817E4A1710C22D734B3AD2C523E717FC37CA6EC79AFF2C`).
+The public build contains only the approved identity and contact information documented in `IDENTITY-SOURCES.md`. The sanitized public resume is `public/resume/edward-escanuela-resume.pdf` (69,302 bytes; SHA-256 `550FA022DEA1D0EC16DC35528CAE423EB8C776E7AD6A9C73DA465C906FDA417E`).
 
 Private DOCX/PDF provenance under `content/sources/` is not copied into `dist` and is excluded from Vite's watcher. Those files are nevertheless tracked in this repository. The repository must remain private unless those source documents undergo a separate repository-publication review and are removed from public history as appropriate. Publishing `dist` does not publish them.
 
@@ -52,10 +52,11 @@ The production scan found no phone number, precise address/ZIP, student identifi
 - Representative layouts at 1440, 1024, 820, 768, and 390 CSS pixels produced no document or application-shell horizontal overflow in the audited routes.
 - Semantic WebGL fallback navigation opened the same application architecture. The headless test environment did not provide a real GPU-backed WebGL context.
 - Case File report-index entries were checked across all six reports. Active destinations remained one-to-one; programmatic targets now remain aligned while lazy evidence changes layout.
-- The Experience selector retained fractional wheel motion, settling, reversal, click/keyboard/touch paths, boundary escape, and reduced-motion behavior established in Phase 11.
+- Experience presents four verified records in a semantic newest-to-oldest chronology. Native application scrolling requires no selector, wheel capture, touch-drag handling, or active-record synchronization.
 - The Dean's List recognition dialog remained viewport-contained, keyboard closable, and rendered its complete SVG trophy.
 - Clipboard failure no longer throws or reports false success; the public email remains visible and usable as a mail link.
 - No production source maps are emitted. Every node application and the WebGL renderer remain lazy chunks.
+- Globe entry preloads only the selected application. The prepared shell remains inert and hidden during target/breach, then overlaps the transform-only globe handoff without exposing its Suspense fallback.
 
 ## Accepted limitations and final manual checks
 

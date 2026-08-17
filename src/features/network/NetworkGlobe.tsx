@@ -4,6 +4,7 @@ import type { NodeId } from '../../lib/portfolio-types';
 import { portfolio } from '../../data/portfolio';
 import { NetworkScene, type RotationController } from './NetworkScene';
 import { usePortfolioSystem } from '../system/PortfolioSystem';
+import { AmbientGlitchTelemetry } from './AmbientGlitchTelemetry';
 
 interface NetworkGlobeProps {
   reducedMotion: boolean;
@@ -149,7 +150,7 @@ export function NetworkGlobe({ reducedMotion, onReady }: NetworkGlobeProps) {
     <div className={`globe-region stage-${stage} ${hovered ? 'is-locked' : ''} ${activeNodeId ? 'has-selection' : ''}`} ref={region} onPointerDownCapture={(event) => { if (!(event.target as HTMLElement).closest('button')) setInteracted(true); }} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerUp}>
       {!interacted && <p className="globe-hint" aria-hidden="true"><span>DRAG // ROTATE</span><span>SELECT // BREACH</span></p>}
       <div className="network-pointer" aria-hidden="true" />
-      <div className="globe-diagnostics" aria-hidden="true"><span>NET // ONLINE</span><span>NODES // 06</span><span>SIM_TRAFFIC // {reducedMotion ? 'PAUSED' : 'ACTIVE'}</span></div>
+      <div className="globe-diagnostics ambient-glitch-target" data-ambient-glitch="diagnostic" aria-hidden="true"><span>NET // ONLINE</span><span>NODES // 06</span><span>SIM_TRAFFIC // {reducedMotion ? 'PAUSED' : 'ACTIVE'}</span><AmbientGlitchTelemetry /></div>
       {supported && !failed ? <WebGLBoundary fallback={fallback} onError={() => setFailed(true)}>
         <Canvas
           className="network-canvas"

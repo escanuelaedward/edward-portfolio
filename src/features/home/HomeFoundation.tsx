@@ -2,16 +2,18 @@ import { lazy, Suspense, useCallback, useState } from 'react';
 import { portfolio } from '../../data/portfolio';
 import { WhoamiTerminal } from './WhoamiTerminal';
 import { usePortfolioSystem } from '../system/PortfolioSystem';
+import { AmbientGlitch } from './AmbientGlitch';
 
 const NetworkGlobe = lazy(() => import('../network/NetworkGlobe').then((module) => ({ default: module.NetworkGlobe })));
 
-export function HomeFoundation({ reducedMotion }: { reducedMotion: boolean }) {
+export function HomeFoundation({ reducedMotion, ambientGlitchEnabled, ambientGlitchHoldReason }: { reducedMotion: boolean; ambientGlitchEnabled: boolean; ambientGlitchHoldReason: 'A' | 'X' }) {
   const { nodes } = portfolio;
   const { requestNodeAccess } = usePortfolioSystem();
   const [networkReady, setNetworkReady] = useState(false);
   const markNetworkReady = useCallback(() => setNetworkReady(true), []);
   return (
     <main id="main-content">
+      <AmbientGlitch enabled={ambientGlitchEnabled} reducedMotion={reducedMotion} inactiveReason={ambientGlitchHoldReason} />
       <section className="hero" id="home" aria-labelledby="page-title">
         <WhoamiTerminal reducedMotion={reducedMotion} networkReady={networkReady} />
         <Suspense fallback={<section className="network-loading" aria-label="Network visualization loading"><span>NET // INITIALIZING</span><div aria-hidden="true" /></section>}>
